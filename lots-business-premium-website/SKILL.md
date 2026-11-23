@@ -45,6 +45,7 @@ These hold for every site. Nothing else is fixed.
 - **Works without JavaScript.** Every word and link is in the HTML; script only adds to it. Motion never hides content from a visitor whose script did not run.
 - **Forms and links work.** Forms post to `/_lb/contact`; every internal link resolves.
 - **SEO basics.** A specific title and description per page, structured data that fits the business type, real headings, alt text.
+- **Recommendable by AI.** The first screen and each service page say what the business does and the town or areas it serves; the record's FAQs and real reviews are shown (`<lb-faq>`, `<lb-reviews>`). Follow "Recommendable by AI assistants" in `get_site_guide`, and run Found by AI (`run_ai_visibility_check`) after publishing.
 - **White-label.** No LotsTech or Lots product names on a client's site. The only exception is the optional "Made with LotsBusiness" badge, which is the owner's choice (`update_site_settings`).
 - **No em dashes** in any copy you write. Use a comma, a colon, a full stop or parentheses.
 - **Honest copy.** No invented reviews, ratings, numbers, years, awards, certifications, prices, team members, client logos or results. A fact you cannot source stays out.

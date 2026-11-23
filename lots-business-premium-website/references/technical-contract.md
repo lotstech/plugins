@@ -113,7 +113,7 @@ Style the live parts by their classes (`.lb-services`, `.lb-service`, `.lb-servi
 - **Facts the engine writes are in English** for most languages today: the hours table and its day names, today's hours, the open badge, the call bar and the services price format (`CLP 9,500`). They follow the page's `lang`, and Tamil (`ta`) is translated; other languages are not yet (price formats stay English). On a page in another language, put your own heading above `<lb-hours>`, and do not lead the first screen with `hours-today` in English; never type the hours as text instead, because typed hours go stale.
 - `not_found`: your own 404 page, same fields as a page.
 - `settings.trailing_slash: true` serves pages at `/about/` (keep it when moving a site whose addresses end in a slash).
-- `json_ld`: up to 10 objects a page. The engine already adds the business's own structured data from the live record (name, address or areas, phone, hours, rating); add page-specific types (FAQPage from real questions, Service, Course, Menu, BreadcrumbList), and avoid typing facts into JSON-LD that would go stale.
+- `json_ld`: up to 10 objects a page. The engine already adds the business's own structured data from the live record (name, address or areas, phone, hours, services), and FAQPage data on any page that shows `<lb-faq>` (from the record's answered FAQs); it adds no rating or review data. Add page-specific types (Service, Course, Menu, BreadcrumbList, an FAQPage only for real questions that are not in the record), and avoid typing facts into JSON-LD that would go stale.
 
 ## Pictures, fonts and other files
 
