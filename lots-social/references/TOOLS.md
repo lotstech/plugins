@@ -101,6 +101,21 @@ using it do not change, and list_media search finds it by the new name.
 Results: get_post_analytics, get_aggregate_analytics and get_brand_winning_posts.
 get_post_analytics reads a post of the last 7 days from its networks first (at most
 once an hour), so it answers current numbers; last_updated says when they were read.
+Each platform entry also carries post_log_id, platform_post_url, analytics_supported
+(false where LotsSocial reads no analytics for that network or connection),
+analytics_available and, when it is false, reason; report the reason, never zeros.
+analytics_status and analytics_error are the stored state of the last read (ok,
+unavailable, error, unsupported or removed). removed_from_platform true (with
+removed_at, removed_by "platform" or "user", and note) means the post was deleted on
+its network: its last numbers are kept and no longer update. Say so with note.
+get_brand_winning_posts leaves removed posts out.
+mark_post_removed (post_log_id, removed true or false; REST POST
+/post-logs/{post_log_id}/removed) marks a published post as removed from its network,
+or undoes that. Use it when the person says they deleted the post there; nothing is
+deleted on the network. Managers and above only.
+Accounts: list_connected_accounts and get_account_details report username, last_sync
+and access_expires_at as the dashboard shows them; get_account_details usage.last_used
+is the last call to the network that worked.
 The aggregate engagement rate counts only posts that reported impressions, views
 or reach (summary.engagement_rate_basis says which); quote it with that basis,
 and when it is null use total engagement instead.
