@@ -114,10 +114,14 @@ Use the smallest relevant workflow
   or video from a link (or an image from base64) with upload_media. For a file on
   your computer, call create_media_upload, PUT the raw bytes to the returned
   upload URL with its headers, then call complete_media_upload for the media_id.
-  Add a description.
+  Add a description. Keep files in folders: pass folder_path when uploading, and
+  use list_media_folders and move_media to organize what is already there.
 - For results use get_post_analytics or get_aggregate_analytics, and
   get_brand_winning_posts for a brand's best performers. Distinguish queued,
   scheduled and successfully published states; verify the returned status.
+  When removed_from_platform is true, say the post was deleted on its network
+  and its numbers no longer update. If the person says they deleted a post
+  there, call mark_post_removed.
 - Delete posts/media or make broad changes only when the user authorized them.
   Only drafts and scheduled posts can be deleted; a published post stays on the
   network, so give the user the live links the refusal returns to delete it there. Use disconnect_account only when the

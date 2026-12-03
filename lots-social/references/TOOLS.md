@@ -98,6 +98,12 @@ When the person wants a file itself, give them download_url from get_media_detai
 it saves the file with its original name and works for 15 minutes; ask again after that.
 To rename a file, call update_media_metadata with filename; the stored file and posts
 using it do not change, and list_media search finds it by the new name.
+Folders: list_media_folders lists each folder with its file count and size ("/" is the
+root). move_media moves up to 100 files into a folder in one call (all or nothing; "/"
+moves them back to the root), and update_media_metadata takes folder_path for one file.
+create_media_folder makes an empty folder; uploads with folder_path and move_media
+create the folder themselves. Paths may be nested (LotsBusiness/Shorts) and use letters,
+numbers, spaces, - and _. list_media with folder_path lists one folder's files.
 Results: get_post_analytics, get_aggregate_analytics and get_brand_winning_posts.
 get_post_analytics reads a post of the last 7 days from its networks first (at most
 once an hour), so it answers current numbers; last_updated says when they were read.

@@ -25,6 +25,13 @@ upload_media. For a file on disk, call create_media_upload with its exact size
 and type, PUT the bytes to upload_url, then complete_media_upload. Pass the
 returned media_id in media_ids when creating or updating the post.
 
+## Organize the media library
+Call list_media_folders to see the folders and how many files each holds. Upload new
+files straight into a folder with folder_path (for example LotsBusiness/Shorts). To
+file existing ones, find their media_ids with list_media (folder_path "/" lists the
+root) and call move_media with up to 100 ids and the folder; it creates the folder if
+needed. Moving a file never changes its link or the posts that use it.
+
 ## Group accounts into a brand
 When the user asks to group accounts (one company or client per brand), call
 create_brand with the name and account_ids, or update_brand to rename or to add
