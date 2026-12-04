@@ -1,6 +1,6 @@
 # Moving an existing site exactly
 
-When the owner wants their current site on LotsBusiness unchanged (same look, same words, same addresses), import it. No redesign happens in this path; the premium process starts later, if the owner wants it.
+When the owner wants their current site on LotsBusiness unchanged (same look, same words, same addresses), import it. The business must be live first (`go_live`); a business that is not live gets `BUSINESS_NOT_ACTIVE`. No redesign happens in this path; the premium process starts later, if the owner wants it.
 
 The import turns plain HTML pages into a **draft made of custom sections** that looks the same and is editable section by section. Nothing goes live until you publish it with the owner's yes.
 
