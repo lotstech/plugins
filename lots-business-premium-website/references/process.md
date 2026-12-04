@@ -6,7 +6,7 @@ Each step ends with something written. Keep the brief, the concept and the desig
 
 Follow [discovery.md](discovery.md). Output: a **fact sheet** (what is true and sourced), a **market sheet** (competitors and what they all do), and a short list of **open questions** for the owner. Ask the owner only those questions, in one message, in plain words, with your best guess for each so a one-word answer works.
 
-Put new facts into the record first (`update_business`, `set_business_services`, `set_business_hours`, `set_business_faqs`, `set_business_links`, `add_business_media`). The site reads them live from there.
+Put new facts into the record first (`update_business`, `set_business_services`, `set_business_faqs`, `business_media (action add)`). The site reads them live from there.
 
 ## 2. Strategy and the design brief
 
@@ -79,4 +79,4 @@ Follow [quality-gate.md](quality-gate.md). Every item passes before the owner se
 
 ## After launch
 
-Offer the owner: connecting their own domain (`connect_site_domain`), the badge choice, Search Console verification and analytics in `update_site_settings`. Tell them they can change any text, picture, link or list item in the Website editor at https://lots.business/dashboard, and that facts change from the business details.
+Offer the owner: connecting their own domain (`site_domains (action connect)`), the badge choice, Search Console verification and analytics in `update_site_settings`. Tell them they can change any text, picture, link or list item in the Website editor at https://lots.business/dashboard, and that facts change from the business details.

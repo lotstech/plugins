@@ -45,7 +45,7 @@ These hold for every site. Nothing else is fixed.
 - **Works without JavaScript.** Every word and link is in the HTML; script only adds to it. Motion never hides content from a visitor whose script did not run.
 - **Forms and links work.** Forms post to `/_lb/contact`; every internal link resolves.
 - **SEO basics.** A specific title and description per page, structured data that fits the business type, real headings, alt text.
-- **Recommendable by AI.** The first screen and each service page say what the business does and the town or areas it serves; the record's FAQs and real reviews are shown (`<lb-faq>`, `<lb-reviews>`). Follow "Recommendable by AI assistants" in `get_site_guide`, and run Found by AI (`run_ai_visibility_check`) after publishing.
+- **Recommendable by AI.** The first screen and each service page say what the business does and the town or areas it serves; the record's FAQs and real reviews are shown (`<lb-faq>`, `<lb-reviews>`). Follow "Recommendable by AI assistants" in `get_site_guide`, and run Found by AI (`ai_visibility (action run)`) after publishing.
 - **White-label.** No LotsTech or Lots product names on a client's site. The only exception is the optional "Made with LotsBusiness" badge, which is the owner's choice (`update_site_settings`).
 - **No em dashes** in any copy you write. Use a comma, a colon, a full stop or parentheses.
 - **Honest copy.** No invented reviews, ratings, numbers, years, awards, certifications, prices, team members, client logos or results. A fact you cannot source stays out.
@@ -54,12 +54,12 @@ These hold for every site. Nothing else is fixed.
 
 | Step | Tools |
 |---|---|
-| Facts | `get_my_business`, `get_business_completeness`, `list_business_services`, `list_business_media`, `list_business_reviews`, `get_site`, `get_site_content` |
-| Record updates | `update_business`, `set_business_services`, `set_business_hours`, `set_business_faqs`, `set_business_links`, `add_business_media` |
+| Facts | `get_my_business`, `get_business_completeness`, `business_media (action list)`, `list_business_reviews`, `get_site`, `get_site_content` |
+| Record updates | `update_business`, `set_business_services`, `set_business_faqs`, `business_media (action add)` |
 | Files | `upload_site_image` (image by https URL or small base64), `create_site_upload` (big files: by `source_url`, or PUT then `complete_site_upload`) |
 | Build | `create_site`, `list_site_section_types`, `update_site_content` (whole content or changes), `import_static_site` |
 | Look | `preview_site_content`, `screenshot_site` |
-| Ship | `publish_site_content` after the owner's yes, `update_site_settings`, `connect_site_domain` |
+| Ship | `publish_site_content` after the owner's yes, `update_site_settings`, `site_domains (action connect)` |
 
 ## Read safely
 

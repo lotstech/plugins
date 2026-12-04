@@ -8,7 +8,7 @@ Premium means it feels effortless on a mid-range phone on mobile data. These bud
 |---|---|
 | Everything the first screen needs | under 500 KB |
 | Whole page, excluding video | under 1.5 MB |
-| HTML of a page | under 150 KB (`check_site` warns above) |
+| HTML of a page | under 150 KB (`preview_site_content` warns above) |
 | CSS (site plus sections) | under 100 KB |
 | JavaScript you write | under 50 KB (the site warns above 200 KB); none is fine |
 | Fonts | at most 2 families, 4 files, woff2, under 150 KB together |

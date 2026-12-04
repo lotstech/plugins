@@ -16,7 +16,7 @@ For a premium build use:
 
 Fixed section types (hero, services, gallery, contact, hours, map, testimonials, faq, pricing, reels and others) still work inside a blank design, but render plain markup with no styling of their own. Style them in `code.css` by their classes (look at the rendered HTML with `preview_site_content` and `include_html: true`), or build that part as a custom section with live markers instead. The live parts of fixed sections are also available as markers (below), which is usually the cleaner choice.
 
-Older paths: `create_site_version` (plain files, not editable section by section) and kits (`from_kit`) remain for simple sites. A premium build should use sections so the owner can edit it.
+Kits (`from_kit` on `create_site`) remain for simple sites. A premium build should use sections so the owner can edit it.
 
 ## A minimal skeleton
 
@@ -126,7 +126,7 @@ Style the live parts by their classes (`.lb-services`, `.lb-service`, `.lb-servi
 2. Add each to the draft: `changes: [{"op": "add_asset", "path": "assets/counter.webp", "sha256": "<blob>"}]` (or list it in `assets` with its size when you save whole content).
 3. Reference it as `/assets/counter.webp` in markup and CSS.
 
-Fixed sections (hero, gallery, team) take only the business's own photos (`list_business_media`, `add_business_media`). Custom markup may use any site asset or https picture you have the right to use.
+Fixed sections (hero, gallery, team) take only the business's own photos (`business_media (action list)`, `business_media (action add)`). Custom markup may use any site asset or https picture you have the right to use.
 
 Fonts: self-host woff2 files as assets and declare them with `@font-face` and `font-display: swap` in `code.css`; preload at most the one or two files the first screen needs in `code.head`. Open-licence fonts can be fetched by `source_url` from their publisher or a font CDN that serves the files (check the licence). Google Fonts stylesheets are allowed by the site's policy, but self-hosting is faster and keeps visitors' addresses away from third parties.
 
@@ -146,7 +146,7 @@ Fonts: self-host woff2 files as assets and declare them with `@font-face` and `f
 - Errors name the place ("page 1 (home), section 2 (Plans), html"); fix exactly that.
 - `preview_site_content`: a private link and the page check (errors block publishing, warnings are advice). `include_html: true` returns the rendered files.
 - `screenshot_site`: pictures at desktop, tablet and phone widths ([critique.md](critique.md)).
-- `publish_site_content` only after the owner says yes. `rollback_site` returns to an earlier version; `update_site_content` with `undo_edits: true` returns the draft to the last import or AI build.
+- `publish_site_content` only after the owner says yes. `site_versions (action rollback)` returns to an earlier version; `update_site_content` with `undo_edits: true` returns the draft to the last import or AI build.
 
 ## Limits
 

@@ -5,7 +5,7 @@ Find before you ask. The owner is busy; every question you could have answered y
 ## The business
 
 - [ ] `get_my_business`, `get_business_completeness`: name, what it does, type (`physical`, `service_area`, `online`), city, country, languages, hours, services and prices, photos, logo, founding year, booking link, social links, payment methods, price range.
-- [ ] `list_business_services`, `list_business_media` (which photos exist, their quality and subjects), `list_business_reviews` (real published reviews: how many, what customers praise in their own words).
+- [ ] `get_my_business`, `business_media (action list)` (which photos exist, their quality and subjects), `list_business_reviews` (real published reviews: how many, what customers praise in their own words).
 - [ ] `get_site` and `get_site_content`: is there a site already, a draft, a live version? Never overwrite a draft without the owner's yes (`replace_draft`).
 - [ ] The existing website, if any (`website_url`): what it says, what works, what the owner's own words are, which pages get traffic (ask), what must not be lost (URLs that rank, a booking flow).
 - [ ] Social profiles and the Google profile: tone of voice, what they post, the photos customers see, questions people ask in comments, the categories Google uses.

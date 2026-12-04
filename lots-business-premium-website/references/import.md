@@ -49,4 +49,4 @@ Pictures up to 10 MB, PDFs and fonts up to 10 MB, videos up to 50 MB, 600 files 
 
 - `undo_edits: true` on `update_site_content` returns the draft to the import as it arrived, if later edits go wrong.
 - `publish_site_content` only after the owner compares the preview and says yes.
-- Connect the domain last (`connect_site_domain`), so the old site keeps serving until the new one is approved.
+- Connect the domain last (`site_domains (action connect)`), so the old site keeps serving until the new one is approved.
