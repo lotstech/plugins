@@ -12,11 +12,11 @@ All tools are on `https://api.lots.business/mcp`. The live list, with current de
 | `move_business_to_workspace` | Move a business between two workspaces with the same owner |
 | `list_business_team`, `invite_business_member`, `update_business_member`, `cancel_business_invitation` | Access to one business, for a client |
 
-## Business record (free)
+## Business record
 
 | Tool | Notes |
 |------|-------|
-| `create_business`, `update_business`, `get_my_business`, `list_my_businesses` | The record; `business_type` is physical, service_area or online |
+| `create_business`, `update_business`, `get_my_business`, `list_my_businesses` | The record; `business_type` is physical, service_area or online. A new business is a private draft (2 not live per account, `NOT_LIVE_LIMIT`). `list_in_directory` switches the free directory listing on (off by default). A town missing from `list_locations` can be typed as `city` (and `state`). `update_business` checks everything before saving; a directory switch that fails after the save says `saved: true`, `listing_switched: false`. `list_my_businesses` has `live` and `setup` (website, Google, email, directories; `unknown` means not readable just now); archived rows have `restorable` |
 | `get_business_completeness` | What is missing for a good website, Google profile and directory listings |
 | `set_business_hours` | Weekly hours, special hours and timezone |
 | `set_business_services`, `list_business_services` | Services in order, with optional prices |
@@ -32,14 +32,21 @@ All tools are on `https://api.lots.business/mcp`. The live list, with current de
 
 | Tool | Notes |
 |------|-------|
+| `go_live` | Put a business live. Without `confirm`: the price (`how` plan, credits or pay; `free_month`; `may_go_live` false and no price for a manager or viewer). `confirm: true` after the owner's yes (owner or admin, else 403). After a checkout: once with `after_payment: true`, `business_id` and `paid_with` (`plan` or `credits`); `to_choose` when the plan has fewer places than businesses waiting. Does not publish the website |
 | `get_billing` | Plan, credits and prices; `summary` says how many businesses the plan still covers and what the next paid business costs |
-| `create_checkout` | Link for a plan (starter, pro, business; annual or monthly) or a credits top-up |
-| `activate_business`, `deactivate_business` | Make a business paid, or stop paying; ask first |
+| `create_checkout` | Link for a plan (starter, pro, business; annual or monthly) or a credits top-up; `business_id` when it pays for that business to go live. Only the workspace owner pays |
+| `activate_business` | Older: makes a business paid at once with no price step. Use `go_live` |
+| `deactivate_business` | Stop paying: the business is not live, its website goes offline; its directory listing stays as set. Ask first |
+| `archive_business`, `restore_business` | Archive instead of delete; restore within 30 days (`RESTORE_EXPIRED` after), it comes back not live |
 
-## Websites (paid)
+## Websites
+
+A business that is not live gets its draft only from `build_site_with_ai`; the other tools that build, upload, publish or connect a domain need a live business.
 
 | Tool | Notes |
 |------|-------|
+| `run_website_report`, `get_website_report`, `list_website_reports` | Free report on a website the owner already has (6 checks, each with what to fix). Up to 3 minutes; `status` running, done or failed with a `message`. 2 per account every 30 days (`REPORT_LIMIT`, `next_free_at`), a daily limit (`REPORT_BUDGET`, `retry_after`); the same site within 7 days returns its saved report; shown 7 days. Public addresses only |
+| `build_site_with_ai`, `get_build_status` | The AI build of the draft (interview answers, or `instruction` for one change). `from_website` or `report_id` moves an existing website (home page and up to 5 main pages, rebuilt with their words). Not live: paid from LotsTech Credits with `confirm_credits` after the owner's yes (`allowance.credits.you_can_pay`); preview links last 1 hour, the draft stays |
 | `get_site_guide` | Read before writing a site; `topic` returns a part of the premium website skill |
 | `list_site_section_types`, `get_site_content`, `update_site_content`, `preview_site_content`, `publish_site_content` | The site as sections: fixed types and custom sections (own markup, CSS, script, marked fields); draft, private preview, publish |
 | `import_static_site` | Move an existing static site exactly into a section draft (files by content or `source_url`) |
@@ -55,7 +62,7 @@ All tools are on `https://api.lots.business/mcp`. The live list, with current de
 | `connect_site_domain`, `get_site_domain_status`, `set_primary_site_domain`, `remove_site_domain` | The owner's own domain |
 | `get_site_analytics` | Cookieless page views, top pages and referrers |
 
-## Google Business Profile (paid)
+## Google Business Profile (live businesses)
 
 | Tool | Notes |
 |------|-------|
@@ -64,13 +71,15 @@ All tools are on `https://api.lots.business/mcp`. The live list, with current de
 | `get_google_business_verification_options`, `start_google_business_verification`, `complete_google_business_verification`, `get_google_business_profile_status` | Verification Google offers |
 | `link_google_business_location` | Link a profile that already exists |
 | `disconnect_google_business` | Disconnect the person's own Google account (every business they manage; posting pauses until they connect again). `confirm: true` after they agree; then `start_google_business_oauth` to use another account |
+| `prepare_google_business_update`, `apply_google_business_update` | Change the linked profile after the owner agrees to the preview; `from_business: true` proposes the record (website: own address, else the live LotsBusiness site; description cut to 750 characters at a word) |
 | `create_google_business_post`, `list_google_business_posts`, `delete_google_business_post` | Updates, events and offers |
 
-## Directories, email and messages (paid)
+## Directories, email and messages (live businesses)
 
 | Tool | Notes |
 |------|-------|
-| `list_business_directories`, `get_listing_pack` | Where to list and exactly what to submit |
+| `list_business_directories`, `get_listing_pack` | Where to list and exactly what to submit (`phone` as written in the business's country, `phone_international` in +E.164; website = own address, else the live LotsBusiness site) |
+| `check_same_details` | Name, phone, website and address next to the Google profile, the live LotsBusiness website and each directory sent; `compared` and a `summary` sentence to pass on. Read only; works whether or not the business is live |
 | `record_directory_submission`, `list_directory_submissions` | Track progress per directory |
 | `setup_business_email`, `get_business_email_status`, `verify_business_email` | LotsMail on the business's own domain |
 | `list_contact_messages`, `update_contact_message` | Website form messages |
@@ -97,4 +106,4 @@ All tools are on `https://api.lots.business/mcp`. The live list, with current de
 
 ## Discovery (public)
 
-`search_businesses`, `list_businesses`, `get_business`, `find_businesses_in_city`, `list_business_categories`, `get_business_category`, `list_locations`, `get_location`, `list_business_collections`, `get_business_collection`.
+`search_businesses`, `list_businesses`, `get_business`, `find_businesses_in_city`, `list_business_categories` (US trades such as roofing, hvac and towing; `other` when nothing fits), `get_business_category`, `list_locations`, `get_location`, `list_business_collections`, `get_business_collection`.
