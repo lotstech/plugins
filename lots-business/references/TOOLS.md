@@ -56,7 +56,9 @@ The account's free website (one business that is not live) can be built, changed
 | `site_domains` (actions connect, status, set_primary, remove) | The owner's own domain |
 | `get_site_analytics` | Cookieless page views, top pages and referrers |
 
-## Google Business Profile (live businesses)
+## Google Business Profile
+
+Open to every business, live or not.
 
 | Tool | Notes |
 |------|-------|
@@ -68,7 +70,9 @@ The account's free website (one business that is not live) can be built, changed
 | `prepare_google_business_update`, `apply_google_business_update` | Change the linked profile after the owner agrees to the preview; `from_business: true` proposes the record (website: own address, else the live LotsBusiness site; description cut to 750 characters at a word) |
 | `google_business_posts` (actions create, list, delete) | Updates, events and offers |
 
-## Directories, email and messages (live businesses)
+## Directories, email and messages
+
+Directories and business email need a live business. Website messages open once the website is published, paid or as the free website.
 
 | Tool | Notes |
 |------|-------|
