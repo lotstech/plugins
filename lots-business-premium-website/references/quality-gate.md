@@ -20,6 +20,7 @@ Every item passes before the owner sees a preview link. These are technical and 
 
 - [ ] Text contrast 4.5:1 (3:1 large), including text over pictures; visible focus everywhere.
 - [ ] One h1 a page, headings in order, landmarks, a skip link in a custom header.
+- [ ] The header shows the business name as text (or the logo with the name written beside it); the name and every menu link read at 4.5:1 on the header's own background, over the first screen's picture and after the header changes on scroll. `screenshot_site` with `full_page: true` on a draft measures this (`page_problems`).
 - [ ] Alt text right on every picture; decorative ones `alt=""`.
 - [ ] Phone screenshots: no horizontal scroll at 390 px, nothing clipped, tap targets 44 px.
 - [ ] Reduced motion shows everything still; nothing flashes.

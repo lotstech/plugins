@@ -1,18 +1,32 @@
 # Motion
 
-Motion is part of the brand's voice, so it comes from the concept like type and colour do. Decide what motion **means** for this business before you add any. "None" is often the right answer, and is always better than motion that says nothing.
+Motion is part of the brand's voice, so its **character** comes from the concept like type and colour do. Every site has a baseline of polished interaction; what the concept decides is how that motion feels (slow or quick, soft or crisp) and, for a premium build, the one idea that moves.
 
-## Decide the meaning
+## The baseline (every site, standard and premium)
 
-Write one sentence: "Motion here says ___." Examples of the reasoning (not a menu):
+A site without these feels unfinished, whatever the business. Give each the character of the concept:
 
-- A tea house: "take your time". One slow fade as things come into view; nothing that bounces or slides fast.
-- A law firm: "orderly, nothing hidden". Section numbers settle into place; no parallax, no decoration.
-- An emergency repair service: "help is fast". The fastest site is the message: no entrance motion on the first screen at all.
-- A children's play centre: "lively and safe". Playful but soft: a gentle stagger on activity cards, rounded easing, never flashing.
-- A fitness studio: "energy with control". Quick, crisp transitions on interaction (hover, menu), still content.
+- **Reveal on scroll:** sections and their cards, steps and list items arrive as they come into view (a short fade and rise, or a stagger for lists). Once per element. The first screen is visible at once: never make a visitor wait for the headline or the main button.
+- **Hover and focus states:** every card, button, link and image that can be clicked answers the pointer (a lift, a shadow, a colour or underline change, a small image zoom inside its frame) in 150 to 250 ms, and the same state shows on keyboard focus.
+- **Buttons that respond:** a pressed state on click or tap, not only on hover.
+- **A header that reacts to scrolling:** for example it gains a background or shrinks once the page scrolls (CSS scroll-driven animation, or a class from a small script), so the menu and the main action stay at hand.
+- **Smooth in-page jumps** to sections, off for visitors who prefer reduced motion.
 
-Then pick the **two or three moments** that move (an entrance, a reveal of a list, a number that matters, a state change on interaction) and leave everything else still.
+## Decide the character
+
+Write one sentence: "Motion here says ___." It sets the speed, distance and easing of the baseline. Examples of the reasoning (not a menu):
+
+- A tea house: "take your time". Slow, long fades (800 ms or more); hover states change colour, never jump.
+- A law firm: "orderly, nothing hidden". Crisp, short reveals in reading order; underlines that draw in on hover.
+- An emergency repair service: "help is fast". The first screen is instant and fixed; quick, short reveals below it; the call button gives a clear pressed state.
+- A children's play centre: "lively and safe". Soft, rounded easing, a gentle stagger on activity cards, never flashing.
+- A fitness studio: "energy with control". Quick, crisp transitions on interaction and short, firm reveals.
+
+## Conceptual animation (premium builds)
+
+A premium build adds **one or two signature animations that tell the concept's story**, not decoration. They come from the concept's governing metaphor and the trade: a dispatch board whose rows tick in as it scrolls into view, a route line that draws itself between neighbourhood stops, steam that rises from a drawn stove, a timetable that fills day by day, a pipe diagram whose water flows to the fixture being described. Build them with SVG and CSS (stroke drawing, `animation-timeline: view()`) or a small script, keep them under a second or tied to the scroll, and give them a still final state for reduced motion. Ask: would a visitor remember this site by this moment? If any business could have it, it is decoration: replace it.
+
+A standard build has the baseline only.
 
 ## Craft
 
@@ -55,4 +69,4 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && 'Intersecti
 
 ## Check it
 
-In the critique round, take `screenshot_site` with `full_page: true` (it scrolls the page first, so reveals have run) and look for anything still invisible. Ask yourself for each moving thing: what does this say, and would the site be worse without it? If the answer is "no", remove it.
+In the critique round, take `screenshot_site` with `full_page: true` (it scrolls the page first, so reveals have run) and look for anything still invisible. Check the baseline: hover and focus on every clickable card and button, reveals below the first screen, a header that reacts to scrolling. Then ask for each extra moving thing: what does this say, and would the site be worse without it? If the answer is "no", remove it.

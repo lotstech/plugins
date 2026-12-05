@@ -128,7 +128,7 @@ Style the live parts by their classes (`.lb-services`, `.lb-service`, `.lb-servi
 
 Fixed sections (hero, gallery, team) take only the business's own photos (`business_media (action list)`, `business_media (action add)`). Custom markup may use any site asset or https picture you have the right to use.
 
-Fonts: self-host woff2 files as assets and declare them with `@font-face` and `font-display: swap` in `code.css`; preload at most the one or two files the first screen needs in `code.head`. Open-licence fonts can be fetched by `source_url` from their publisher or a font CDN that serves the files (check the licence). Google Fonts stylesheets are allowed by the site's policy, but self-hosting is faster and keeps visitors' addresses away from third parties.
+Fonts: self-host woff2 files as assets and declare them with `@font-face` and `font-display: swap` in `code.css`; preload at most the one or two files the first screen needs in `code.head`. Open-licence fonts can be fetched by `source_url` from their publisher or a font CDN that serves the files (check the licence). Google Fonts stylesheets are allowed by the site's policy, but self-hosting is faster and keeps visitors' addresses away from third parties. When the site's language uses a script other than Latin (Tamil, Hindi, Arabic, Japanese, Thai and so on), load a font that has that script (a Noto family such as Noto Sans Tamil, or another face that supports it) and put it in the font stacks, or each visitor's device draws the words in whatever font it has.
 
 ## Forms
 

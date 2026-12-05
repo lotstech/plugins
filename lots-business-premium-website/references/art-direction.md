@@ -66,7 +66,7 @@ Four invented businesses, chosen to be far apart. Read them for the moves, not t
 
 **Design system moves (reasons in brackets):** a Japanese serif (mincho) for headings with an equally quiet Latin serif (the signboard voice); vertical Japanese text for the page title on wide screens only, horizontal on phones (legibility); paper-white background with ink and one seasonal accent token the owner can change per season (the almanac); wide margins and one idea per screen (unhurried); photos cropped square and small like objects on a counter, never full-bleed (six seats, intimate). Primary action: reserve a session, shown with the next two session times from the record. Japanese is the main language with an English page (`language: "en"`), not a bilingual mash on one page.
 
-**Motion:** almost none: a slow fade of the seasonal sweet as it scrolls into view (duration 900 ms, ease out). Motion says "take your time"; anything bouncy would contradict it.
+**Motion:** the baseline, slowed down: long fades as sections arrive (900 ms, ease out), hover states that change tone rather than move. Premium concept animation: the seasonal sweet's colour washes in as the season's section scrolls into view. Motion says "take your time"; anything bouncy would contradict it.
 
 ### A commercial law firm in Lagos
 
@@ -83,7 +83,7 @@ Four invented businesses, chosen to be far apart. Read them for the moves, not t
 
 **Design system moves:** one strong sans-serif family with a monospaced companion for section numbers and dates (the document voice); a near-white page, near-black ink, one decisive accent drawn from the firm's logo used only for actions and section numbers; a narrow reading column with a margin column for "in short" summaries (memo layout); no stock photos at all; partner portraits only if the owner supplies real ones, otherwise names, roles and practice areas set in type. Primary action: "book a consultation" (booking link or form with a preferred date). Structured data: the engine's business block plus FAQPage only for the owner's real questions.
 
-**Motion:** section numbers count in place as each section enters (a document assembling itself), 300 ms, nothing else. Motion says "orderly".
+**Motion:** the baseline, crisp and short (300 ms) in reading order; links underline as they are hovered. Premium concept animation: section numbers settle into place as each section enters, a memo assembling itself. Motion says "orderly".
 
 ### An HVAC company in Plano, Texas
 
@@ -100,7 +100,7 @@ Four invented businesses, chosen to be far apart. Read them for the moves, not t
 
 **Design system moves:** a sturdy, slightly condensed sans for headings (signage on a truck) and a highly legible text face; colours from the company's truck livery, with a cool accent for actions and a warning-free palette (no red: the visitor is already alarmed); big tap targets, the call button fixed to the bottom on phones (the call bar setting), phone and hours as live markers; dense, scannable layout with short lines; service areas as a simple list from the record, never a street address; the licence number shown as the owner wrote it. Reviews through `<lb-reviews>` only.
 
-**Motion:** none on the first screen (speed is the message); a small "open now" badge from the record. Motion here would cost time and say nothing.
+**Motion:** the first screen is instant and still (speed is the message), with a small "open now" badge from the record; below it, quick short reveals and firm pressed states on the call buttons. Premium concept animation: the dispatch board's rows tick in one by one as it scrolls into view. Motion says "help is coming".
 
 ### A coaching institute in Chennai
 
@@ -117,7 +117,7 @@ Four invented businesses, chosen to be far apart. Read them for the moves, not t
 
 **Design system moves:** a clear Latin sans paired with a Tamil face designed for screens, Tamil line height raised; a calm palette from school things (ink blue, paper, one marker colour for highlights), avoiding the chains' red and yellow; the timetable as a real HTML table that reflows into day cards on phones; batch timings and fees in a marked list the owner updates each term; numbers only as the owner documents them, with what they mean ("students in last year's batch who got a seat") and no ranks or percentages he cannot show; WhatsApp as the primary action (how parents there contact a centre), the visit as the second. A Tamil page (`language: "ta"`) written for parents, not a word-for-word translation.
 
-**Motion:** a quiet count of days to the next exam date the owner gives (a marked field, `count-up` only on that one number), and the timetable rows appearing in sequence once. Motion says "a plan, step by step".
+**Motion:** the baseline, calm and steady: cards and rows arrive in order, hover states on every batch card. Premium concept animation: a quiet count of days to the next exam date the owner gives (a marked field, `count-up` only on that one number), and the timetable rows filling in sequence once. Motion says "a plan, step by step".
 
 ## What the four have in common
 

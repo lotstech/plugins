@@ -18,6 +18,18 @@ This skill teaches a **process**, not a look. It has no house style, no favourit
 
 The companion skill `lots-business` (https://lots.business/skill.md) covers the rest of LotsBusiness: the business record, billing, Google profile, directories, email. Read it if it is not loaded.
 
+## Standard and premium builds
+
+Both are designed from scratch with this process: no template, no house style, the business's own concept. They differ in size and motion, never in care.
+
+| | Standard | Premium |
+|---|---|---|
+| Pages | One page, every section on it, the menu jumping to sections | Several pages (home, a page per service or service group, a page per main area served, about, contact) sharing one custom header and footer, so the menu is the same everywhere |
+| Motion | The baseline: reveal on scroll, hover and focus states, pressed buttons, a header that reacts to scrolling | The baseline plus one or two conceptual animations that tell the concept's story ([references/motion.md](references/motion.md)) |
+| Plan | Every plan, including free | A paid plan |
+
+On the free plan, build standard only: one page. When the owner asks for more pages, a premium build or a signature animation, say that it comes with a paid plan (https://lots.business/pricing) and build the best one-page site meanwhile. On the free plan the "Made with LotsBusiness" badge stays on.
+
 ## The seven steps
 
 Do them in order. Each step leaves something written down; you show the owner the brief and the chosen concept before you build, and the finished preview before anything goes live.
@@ -25,7 +37,7 @@ Do them in order. Each step leaves something written down; you show the owner th
 1. **Discovery.** Gather the facts before you design: the business record, its existing site and social profiles, its Google profile, its competitors (search), its customers, its locale and language, its price level, what proof it really has. Ask the owner only what you cannot find. [references/discovery.md](references/discovery.md)
 2. **Strategy and design brief.** Positioning in one sentence, the one feeling the site must create, the primary action, the audience's questions in order, and a content plan per page. [references/process.md](references/process.md)
 3. **Art direction.** Sketch two or three genuinely different concepts in words, choose one with reasons, and write a site-specific design system: type, colour, spacing, layout ideas, imagery rules, iconography, voice. [references/art-direction.md](references/art-direction.md) (with worked reasoning for very different businesses)
-4. **Motion concept.** Decide what motion means for this brand, or decide on none. Restrained, purposeful, and still for visitors who ask for reduced motion. [references/motion.md](references/motion.md)
+4. **Motion concept.** Every site gets the baseline (reveal on scroll, hover and focus states, pressed buttons, a header that reacts to scrolling); decide its character from the concept. A premium build adds one or two conceptual animations. Purposeful, and still for visitors who ask for reduced motion. [references/motion.md](references/motion.md)
 5. **Build** with the LotsBusiness tools: custom sections with your own markup, CSS and script, marked fields the owner can edit, live facts from the record, pages, custom header and footer, a second language when the audience needs it. [references/technical-contract.md](references/technical-contract.md)
 6. **Look and critique.** `screenshot_site` at desktop and phone width, compare with the brief, fix, look again. Check it does not resemble your earlier builds in the same account or the competitors. [references/critique.md](references/critique.md)
 7. **Quality gate** before you show anyone: editing, speed, accessibility, works without JavaScript, forms and links, SEO basics, white-label, honest copy. [references/quality-gate.md](references/quality-gate.md), budgets in [references/performance-accessibility.md](references/performance-accessibility.md)
@@ -46,8 +58,9 @@ These hold for every site. Nothing else is fixed.
 - **Forms and links work.** Forms post to `/_lb/contact`; every internal link resolves.
 - **SEO basics.** A specific title and description per page, structured data that fits the business type, real headings, alt text.
 - **Recommendable by AI.** The first screen and each service page say what the business does and the town or areas it serves; the record's FAQs and real reviews are shown (`<lb-faq>`, `<lb-reviews>`). Follow "Recommendable by AI assistants" in `get_site_guide`, and run Found by AI (`ai_visibility (action run)`) after publishing.
-- **White-label.** No LotsTech or Lots product names on a client's site. The only exception is the optional "Made with LotsBusiness" badge, which is the owner's choice (`update_site_settings`).
+- **White-label.** No LotsTech or Lots product names on a client's site. The only exception is the "Made with LotsBusiness" badge: always on for a free-plan site, the owner's choice on a paid plan (`update_site_settings`).
 - **No em dashes** in any copy you write. Use a comma, a colon, a full stop or parentheses.
+- **The place's own spelling.** Write in the spelling and conventions of where the business serves: American spelling for a US business (neighborhood, color), British for the UK, Indian English for India, with local times, dates and money.
 - **Honest copy.** No invented reviews, ratings, numbers, years, awards, certifications, prices, team members, client logos or results. A fact you cannot source stays out.
 
 ## Tools at a glance
