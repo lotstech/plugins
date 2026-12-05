@@ -30,9 +30,9 @@ All tools are on `https://api.lots.business/mcp`. Related tools are one tool wit
 
 | Tool | Notes |
 |------|-------|
-| `go_live` | Put a business live. Without `confirm`: the price (`how` plan, credits for one more business past a full plan at its rate, or pay; `may_go_live` false and no price for a manager or viewer). Credits alone never put a business live. `confirm: true` after the owner's yes (owner or admin, else 403). After a checkout: once with `after_payment: true`, `business_id` and `paid_with` (`plan` or `credits`); `to_choose` when the plan has fewer places than businesses waiting. Does not publish the website |
+| `go_live` | Put a business live. Without `confirm`: the price (`how` plan, credits (pay as you go, or past a full plan at its rate), or pay; `may_go_live` false and no price for a manager or viewer). `confirm: true` after the owner's yes (owner or admin, else 403). After a checkout: once with `after_payment: true`, `business_id` and `paid_with` (`plan` or `credits`); `to_choose` when the plan has fewer places than businesses waiting. Does not publish the website |
 | `get_billing` | Plan, credits and prices; `summary` says how many businesses the plan still covers and what the next paid business costs |
-| `create_checkout` | Link for a plan (starter, pro, business; annual or monthly), or a credits top-up when the plan is full; `business_id` when it pays for that business to go live. Only the workspace owner pays |
+| `create_checkout` | Link for a plan (starter, pro, business; annual or monthly), or a credits top-up (pay as you go); `business_id` when it pays for that business to go live. Only the workspace owner pays |
 | `deactivate_business` | Stop paying: the business is not live, its website goes offline; its directory listing stays as set. Ask first |
 | `archive_business`, `restore_business` | Archive instead of delete; restore within 30 days (`RESTORE_EXPIRED` after), it comes back not live |
 

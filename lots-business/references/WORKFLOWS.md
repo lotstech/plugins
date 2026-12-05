@@ -30,10 +30,10 @@
 ## 2b. Go live (own domain, business email, more pages)
 
 ```
-1. go_live(business_id)                              -> how (plan, credits for one more at the plan's rate, or pay), message
+1. go_live(business_id)                              -> how (plan, credits: pay as you go or past a full plan at its rate, or pay), message
    a manager or viewer gets may_go_live: false: ask the owner or an admin
 2. go_live(business_id, confirm: true)               -> only after the owner agrees to the price
-   how was "pay": create_checkout(plan, cycle, business_id); see workflow 3
+   how was "pay": create_checkout(plan, cycle, business_id) or create_checkout(amount_usd, business_id); see workflow 3
 ```
 
 ## 3. After a checkout
@@ -41,7 +41,7 @@
 ```
 1. create_checkout(..., business_id)                 -> give the owner the link; never pay for them
 2. When they say they paid: go_live(after_payment: true, business_id, paid_with: "plan" or "credits")
-   "plan" after a plan checkout; "credits" after a top-up for one more business past a full plan
+   "plan" after a plan checkout; "credits" after a credits top-up (pay as you go)
 3. activated lists what went live; to_choose: the plan has fewer places than businesses waiting,
    so the owner picks and you call go_live(business_id, confirm: true)
    nothing yet: the payment can take a minute; call once more, or check get_billing
