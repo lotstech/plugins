@@ -17,7 +17,7 @@
 ```
 1. get_build_status(business_id)                     -> the interview questions, allowance (1 build and 3 AI edits
                                                         with the free website) and website.state (free / free_used / paid)
-   free_used: this business's website needs a plan; tell the owner (workflow 3), or use the business that holds it
+   free_used: this business's website needs to go live (a plan or pay as you go); tell the owner (workflow 3), or use the business that holds it
 2. build_site_with_ai(business_id, answers)          -> free; nothing to confirm
 3. get_build_status(business_id) until ready         -> the private preview link (1 hour; the draft stays)
 4. Show the owner the preview; changes: build_site_with_ai(business_id, instruction), or by hand with
