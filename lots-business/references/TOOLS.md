@@ -16,7 +16,7 @@ All tools are on `https://api.lots.business/mcp`. Related tools are one tool wit
 
 | Tool | Notes |
 |------|-------|
-| `create_business`, `update_business`, `get_my_business`, `list_my_businesses` | The record; `business_type` is physical, service_area or online. A new business is a private draft (2 not live per account, `NOT_LIVE_LIMIT`). `list_in_directory` switches the free directory listing on (off by default). A town missing from `list_locations` can be typed as `city` (and `state`). Hours, special hours, time zone, social links and the booking link are fields of `update_business`. `update_business` checks everything before saving; a directory switch that fails after the save says `saved: true`, `listing_switched: false`. `list_my_businesses` has `live` and `setup` (website, Google, email, directories; `unknown` means not readable just now); archived rows have `restorable` |
+| `create_business`, `update_business`, `get_my_business`, `list_my_businesses` | The record; `business_type` is physical, service_area or online. A new business is not live (2 not live per account, `NOT_LIVE_LIMIT`). The free directory listing is on; `list_in_directory: false` switches it off. A town missing from `list_locations` can be typed as `city` (and `state`). Hours, special hours, time zone, social links and the booking link are fields of `update_business`. `update_business` checks everything before saving; a directory switch that fails after the save says `saved: true`, `listing_switched: false`. `list_my_businesses` has `live` and `setup` (website, Google, email, directories; `unknown` means not readable just now); archived rows have `restorable` |
 | `get_business_completeness` | What is missing for a good website, Google profile and directory listings |
 | `set_business_services` | Services in order, with optional prices (`get_my_business` lists them) |
 | `business_media` (actions list, add, reorder, delete) | Photos, gallery, cover, logo and videos from a public https URL |
@@ -30,20 +30,20 @@ All tools are on `https://api.lots.business/mcp`. Related tools are one tool wit
 
 | Tool | Notes |
 |------|-------|
-| `go_live` | Put a business live. Without `confirm`: the price (`how` plan, credits or pay; `free_month`; `may_go_live` false and no price for a manager or viewer). `confirm: true` after the owner's yes (owner or admin, else 403). After a checkout: once with `after_payment: true`, `business_id` and `paid_with` (`plan` or `credits`); `to_choose` when the plan has fewer places than businesses waiting. Does not publish the website |
+| `go_live` | Put a business live. Without `confirm`: the price (`how` plan, credits for one more business past a full plan at its rate, or pay; `may_go_live` false and no price for a manager or viewer). Credits alone never put a business live. `confirm: true` after the owner's yes (owner or admin, else 403). After a checkout: once with `after_payment: true`, `business_id` and `paid_with` (`plan` or `credits`); `to_choose` when the plan has fewer places than businesses waiting. Does not publish the website |
 | `get_billing` | Plan, credits and prices; `summary` says how many businesses the plan still covers and what the next paid business costs |
-| `create_checkout` | Link for a plan (starter, pro, business; annual or monthly) or a credits top-up; `business_id` when it pays for that business to go live. Only the workspace owner pays |
+| `create_checkout` | Link for a plan (starter, pro, business; annual or monthly), or a credits top-up when the plan is full; `business_id` when it pays for that business to go live. Only the workspace owner pays |
 | `deactivate_business` | Stop paying: the business is not live, its website goes offline; its directory listing stays as set. Ask first |
 | `archive_business`, `restore_business` | Archive instead of delete; restore within 30 days (`RESTORE_EXPIRED` after), it comes back not live |
 
 ## Websites
 
-A business that is not live gets its draft only from `build_site_with_ai`; the other tools that build, upload, publish or connect a domain need a live business.
+The account's free website (one business that is not live) can be built, changed, uploaded to and published like a live one, one page and no own script; connecting a domain, versions and file sites need a live business. A second business that is not live gets `FREE_WEBSITE_USED`.
 
 | Tool | Notes |
 |------|-------|
 | `website_reports` (actions run, get, list) | Free report on a website the owner already has (6 checks, each with what to fix). Up to 3 minutes; `status` running, done or failed with a `message`. 2 per account every 30 days (`REPORT_LIMIT`, `next_free_at`), a daily limit (`REPORT_BUDGET`, `retry_after`); the same site within 7 days returns its saved report; shown 7 days. Public addresses only |
-| `build_site_with_ai`, `get_build_status` | The AI build of the draft (interview answers, or `instruction` for one change). `from_website` or `report_id` moves an existing website (home page and up to 5 main pages, rebuilt with their words). Not live: paid from LotsTech Credits with `confirm_credits` after the owner's yes (`allowance.credits.you_can_pay`); preview links last 1 hour, the draft stays |
+| `build_site_with_ai`, `get_build_status` | The AI build of the draft (interview answers, or `instruction` for one change). `from_website` or `report_id` moves an existing website (home page and up to 5 main pages, rebuilt with their words). The free website: 1 build and 3 AI edits, nothing to confirm; live businesses: the plan's builds and edits each month. `website.state` is paid, free or free_used; preview links last 1 hour, the draft stays |
 | `get_site_guide` | Read before writing a site; `topic` returns a part of the premium website skill |
 | `list_site_section_types`, `get_site_content`, `update_site_content`, `preview_site_content`, `publish_site_content` | The site as sections: fixed types and custom sections (own markup, CSS, script, marked fields); draft, private preview, publish |
 | `import_static_site` | Move an existing static site exactly into a section draft (files by content or `source_url`) |

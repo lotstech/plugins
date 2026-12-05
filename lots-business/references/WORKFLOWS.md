@@ -6,26 +6,34 @@
 1. Already listed on lots.business (an unclaimed listing)? claim_business, then verify_business_claim
 2. create_business(name, business_type, category_slugs, city_slug or city and state, country_code, phone)
    with only the values the owner confirms; categories from list_business_categories ("other" when nothing fits)
-   -> a private draft, not live. NOT_LIVE_LIMIT: an account has at most 2 businesses that are not live
-   list_in_directory: true only if the owner wants the free directory listing (off by default)
+   -> not live, nothing paid. NOT_LIVE_LIMIT: an account has at most 2 businesses that are not live
+   the free directory listing is on; list_in_directory: false only if the owner does not want it
 3. get_business_completeness(business_id)           -> ask the owner only for what is missing
 4. update_business (details, hours for all seven days, links) / set_business_services / set_business_faqs / business_media(action: "add")
 ```
 
-## 2. Build the draft website, then go live
+## 2. Build the free website and publish it
 
 ```
-1. get_build_status(business_id)                     -> the interview questions and the price (allowance.credits)
-2. build_site_with_ai(business_id, answers)          -> CREDITS_CONFIRMATION_REQUIRED with price and balance
-   tell the owner; with their yes: build_site_with_ai(..., confirm_credits: true)
-   (in a team workspace only the workspace owner or an admin can approve: allowance.credits.you_can_pay)
+1. get_build_status(business_id)                     -> the interview questions, allowance (1 build and 3 AI edits
+                                                        with the free website) and website.state (free / free_used / paid)
+   free_used: this business's website needs a plan; tell the owner (workflow 3), or use the business that holds it
+2. build_site_with_ai(business_id, answers)          -> free; nothing to confirm
 3. get_build_status(business_id) until ready         -> the private preview link (1 hour; the draft stays)
-4. Show the owner the preview; changes: build_site_with_ai(business_id, instruction)
-5. go_live(business_id)                              -> how (plan, credits or pay), free_month, message
+4. Show the owner the preview; changes: build_site_with_ai(business_id, instruction), or by hand with
+   get_site_content / update_site_content (free, unlimited; one page, no own script)
+5. publish_site_content(site_id)                     -> only after the owner approves; live on yourname.lotssite.com
+   waiting_for_review: it goes live by itself within a few minutes when the safety check passes
+   SITE_REVIEW_REFUSED: tell the owner what the check found; change it and publish again
+```
+
+## 2b. Go live (own domain, business email, more pages)
+
+```
+1. go_live(business_id)                              -> how (plan, credits for one more at the plan's rate, or pay), message
    a manager or viewer gets may_go_live: false: ask the owner or an admin
-6. go_live(business_id, confirm: true)               -> only after the owner agrees to the price
-   how was "pay": create_checkout(plan, cycle, business_id) or create_checkout(amount_usd, business_id); see workflow 3
-7. publish_site_content(site_id)                     -> only after the owner approves; live on yourname.lotssite.com
+2. go_live(business_id, confirm: true)               -> only after the owner agrees to the price
+   how was "pay": create_checkout(plan, cycle, business_id); see workflow 3
 ```
 
 ## 3. After a checkout
@@ -33,7 +41,7 @@
 ```
 1. create_checkout(..., business_id)                 -> give the owner the link; never pay for them
 2. When they say they paid: go_live(after_payment: true, business_id, paid_with: "plan" or "credits")
-   "plan" after a plan checkout, "credits" after a credits top-up (only credits puts it live on credits)
+   "plan" after a plan checkout; "credits" after a top-up for one more business past a full plan
 3. activated lists what went live; to_choose: the plan has fewer places than businesses waiting,
    so the owner picks and you call go_live(business_id, confirm: true)
    nothing yet: the payment can take a minute; call once more, or check get_billing
@@ -55,9 +63,9 @@
 1. website_reports(action: "run", url, service, town)            -> workflow 4
 2. create_business(...) with the details the report found (confirm them with the owner)
 3. build_site_with_ai(business_id, report_id)        -> or from_website; reads the home page and up to 5 main pages
-   and rebuilds it with their own words, fixing what the report found (price and confirm_credits as in workflow 2)
+   and rebuilds it with their own words, fixing what the report found (free with the free website, workflow 2)
 4. get_build_status(business_id)                     -> from_site and before_after; show the owner the preview
-5. go_live (price, then confirm: true), publish_site_content
+5. publish_site_content (free website); go_live first only for the own domain (price, then confirm: true)
 6. site_domains(action: "connect", site_id, hostname) with the domain they already own; the old site works until they switch
 7. Link their Google profile (workflow 9), then workflow 10. Never offer to buy or transfer a domain
    To keep a static site exactly as it is instead: import_static_site once the business is live
