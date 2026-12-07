@@ -3,8 +3,8 @@ name: lots-blog
 description: >-
   Operate the user's blog through LotsBlog MCP: create and update articles, upload
   images, manage topics, schedule and publish, and read analytics.
+compatibility: Agents supporting authenticated HTTP MCP
 metadata:
-  compatibility: Agents supporting authenticated HTTP MCP
   author: lotstech
   version: "3.5"
   platform: lots.blog

@@ -1,8 +1,8 @@
 ---
 name: lots-business
 description: Run a business's online presence on LotsBusiness through its MCP server - one free website per account built with AI and published on yourname.lotssite.com, going live on a plan or pay as you go for its own domain, business email and more pages, Google Business Profile creation and posts (free), a directory listing guide, website messages, plus a free report on a website the owner already has and the free directory listing. Use when the user wants you to add a business, build, move or change its website, check an existing website, put a business live, set up or post to its Google profile, keep its details the same everywhere, show where to list it, or manage client businesses as an agency.
+compatibility: Any compatible remote MCP client, including ChatGPT, Claude and coding agents
 metadata:
-  compatibility: Any compatible remote MCP client, including ChatGPT, Claude and coding agents
   author: lotstech
   version: "1.1"
   platform: lots.business

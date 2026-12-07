@@ -9,13 +9,17 @@ import { fileURLToPath } from 'node:url';
 
 const lint = fileURLToPath(new URL('./lint-skills.mjs', import.meta.url));
 
+const FRONTMATTER = '---\nname: demo\ndescription: A demo skill.\ncompatibility: Any MCP client\nmetadata:\n  author: lotstech\n---\n';
+
 // Build a throwaway skills root with one skill and run the lint against it.
 function run(files) {
   const root = mkdtempSync(join(tmpdir(), 'skills-lint-'));
   try {
     for (const [p, text] of Object.entries(files)) {
       mkdirSync(join(root, 'demo', p, '..'), { recursive: true });
-      writeFileSync(join(root, 'demo', p), text);
+      // Spec frontmatter unless the test writes its own (the spec checks have their own tests below).
+      const body = p === 'SKILL.md' && !text.startsWith('---\n') ? `${FRONTMATTER}${text}` : text;
+      writeFileSync(join(root, 'demo', p), body);
     }
     const r = spawnSync(process.execPath, [lint], { env: { ...process.env, SKILLS_ROOT: root }, encoding: 'utf8' });
     return { code: r.status, out: r.stdout + r.stderr };
@@ -59,4 +63,16 @@ test('a delete call in SKILL.md without asking first fails', () => {
 test('the real skills in this repo pass', () => {
   const r = spawnSync(process.execPath, [lint], { encoding: 'utf8' });
   assert.equal(r.status, 0, r.stdout + r.stderr);
+});
+
+test('the Agent Skills spec: name equals the folder, compatibility is top level, description fits', () => {
+  assert.equal(run({ 'SKILL.md': SAFE }).code, 0);
+  const wrongName = run({ 'SKILL.md': '---\nname: other\ndescription: x\n---\n' + SAFE });
+  assert.match(wrongName.out, /must equal the folder name/);
+  const nested = run({ 'SKILL.md': '---\nname: demo\ndescription: x\nmetadata:\n  compatibility: Any\n---\n' + SAFE });
+  assert.match(nested.out, /compatibility is a top-level field/);
+  const long = run({ 'SKILL.md': `---\nname: demo\ndescription: ${'x'.repeat(1025)}\n---\n` + SAFE });
+  assert.match(long.out, /description must be 1-1024 characters/);
+  const extra = run({ 'SKILL.md': '---\nname: demo\ndescription: x\nversion: 1\n---\n' + SAFE });
+  assert.match(extra.out, /"version" is not a spec field/);
 });

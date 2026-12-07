@@ -1,8 +1,8 @@
 ---
 name: lots-crm
 description: Run a LotsCRM sales workspace (contacts, companies, deals, pipelines, activity history and follow-ups) through its MCP server. Use when the user wants you to add leads, log conversations, move deals, plan follow-ups or report on their pipeline.
+compatibility: Any compatible remote MCP client, including ChatGPT, Claude and coding agents
 metadata:
-  compatibility: Any compatible remote MCP client, including ChatGPT, Claude and coding agents
   author: lotstech
   version: "1.0"
   platform: lotscrm.com

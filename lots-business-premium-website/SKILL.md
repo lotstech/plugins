@@ -1,8 +1,8 @@
 ---
 name: lots-business-premium-website
 description: Design and build a premium, unique website for one business on LotsBusiness through its MCP server, with a design process instead of a template - discovery, a written brief, art direction from the business's own place, audience and market, a site-specific design system, meaningful motion, a build in editable custom sections, a visual critique from screenshots at desktop and phone widths, and a quality gate. Use when the user wants a new website, a redesign, a premium or custom site, a site that stands out from competitors, or an existing site moved exactly onto LotsBusiness.
+compatibility: Any MCP client connected to https://api.lots.business/mcp (Claude, ChatGPT, Claude Code, Cursor and others). Works best in agents that can look at images.
 metadata:
-  compatibility: Any MCP client connected to https://api.lots.business/mcp (Claude, ChatGPT, Claude Code, Cursor and others). Works best in agents that can look at images.
   author: lotstech
   version: "1.0"
   platform: lots.business

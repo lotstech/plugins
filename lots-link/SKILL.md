@@ -1,8 +1,8 @@
 ---
 name: lots-link
 description: Manage LotsLink short links, QR codes, campaign projects, branded domains and click analytics through its MCP server. Use when the user wants you to create, organize or measure their links or make QR codes for them.
+compatibility: Any compatible remote MCP client, including ChatGPT, Claude and coding agents
 metadata:
-  compatibility: Any compatible remote MCP client, including ChatGPT, Claude and coding agents
   author: lotstech
   version: "1.2"
   platform: lots.link

@@ -1,8 +1,8 @@
 ---
 name: lots-social
 description: Connect social accounts, create and schedule social media posts, manage drafts and media, and check analytics through LotsSocial MCP or REST API. Use when the user wants their AI agent to run their social media.
+compatibility: An agent with a remote HTTP MCP client, or REST API access.
 metadata:
-  compatibility: An agent with a remote HTTP MCP client, or REST API access.
   version: "6.4"
   author: lotstech
   platform: lots.social

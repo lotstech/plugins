@@ -1,8 +1,8 @@
 ---
 name: lots-mail
 description: Work in a LotsMail business inbox (mailboxes on the customer's own domain) through its MCP server. Use when the user wants you to read or search their email, summarize conversations, draft replies for review, send or reply when they have allowed it, check whether a message was delivered, tidy their inbox, or look up and manage their contacts.
+compatibility: Any compatible remote MCP client, including ChatGPT, Claude and coding agents
 metadata:
-  compatibility: Any compatible remote MCP client, including ChatGPT, Claude and coding agents
   author: lotstech
   version: "1.0"
   platform: lotsmail.to

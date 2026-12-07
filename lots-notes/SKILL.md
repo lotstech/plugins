@@ -1,8 +1,8 @@
 ---
 name: lots-notes
 description: Read and keep the user's shared business context in LotsNotes through its MCP server. Use when the user asks you to read their AGENTS.md or business notes before working, find a note, save a decision, or organize notes into workspaces and folders.
+compatibility: Any compatible remote MCP client, including ChatGPT, Claude and coding agents
 metadata:
-  compatibility: Any compatible remote MCP client, including ChatGPT, Claude and coding agents
   author: lotstech
   version: "1.0"
   platform: lotsnotes.com

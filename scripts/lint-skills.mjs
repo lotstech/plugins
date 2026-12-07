@@ -30,8 +30,62 @@ function readSafely(md) {
 // Tools that return text written by customers, visitors or other outsiders.
 const outsideText = /\b(list_contact_messages|get_contact_thread|list_posts|list_post_comments|list_business_reviews|autofill_business_from_url|list_product_reviews|list_checkout_orders|bulk_upsert_prospects|get_timeline|get_document|get_thread|search_mail)\b/;
 
+/**
+ * The Agent Skills specification (agentskills.io/specification, read 7 Dec 2026, task 5439124f): frontmatter
+ * `name` (1-64, lowercase letters, digits and single hyphens, same as the folder), `description` (1-1024),
+ * optional `license`, `compatibility` (1-500, top level), `metadata` (string values), `allowed-tools`; SKILL.md
+ * under 500 lines. A flat YAML reader is enough for our frontmatter (scalars, `>-` folded text, one-level maps).
+ */
+const SPEC_FIELDS = new Set(['name', 'description', 'license', 'compatibility', 'metadata', 'allowed-tools']);
+function frontmatter(md) {
+  const m = md.match(/^---\n([\s\S]*?)\n---\n/);
+  if (!m) return null;
+  const out = {};
+  let key = null;
+  let folded = false;
+  for (const line of m[1].split('\n')) {
+    const top = line.match(/^([A-Za-z][\w-]*):\s*(.*)$/);
+    if (top) {
+      key = top[1];
+      const value = top[2].trim();
+      folded = value === '>-' || value === '>' || value === '|';
+      out[key] = folded ? '' : value === '' ? {} : value.replace(/^"(.*)"$/, '$1');
+      continue;
+    }
+    if (!key) continue;
+    if (folded) {
+      out[key] = `${out[key]} ${line.trim()}`.trim();
+      continue;
+    }
+    const sub = line.match(/^\s+([A-Za-z][\w-]*):\s*(.*)$/);
+    if (sub && typeof out[key] === 'object') out[key][sub[1]] = sub[2].trim().replace(/^"(.*)"$/, '$1');
+  }
+  return out;
+}
+
+function specProblems(name, md) {
+  const found = [];
+  const fm = frontmatter(md);
+  if (!fm) return [`${name}/SKILL.md: no YAML frontmatter`];
+  for (const field of Object.keys(fm)) if (!SPEC_FIELDS.has(field)) found.push(`${name}/SKILL.md: "${field}" is not a spec field (put it under metadata)`);
+  if (fm.name !== name) found.push(`${name}/SKILL.md: name "${fm.name}" must equal the folder name`);
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(fm.name || '') || (fm.name || '').length > 64) found.push(`${name}/SKILL.md: name must be 1-64 lowercase letters, digits and single hyphens`);
+  const description = typeof fm.description === 'string' ? fm.description : '';
+  if (!description || description.length > 1024) found.push(`${name}/SKILL.md: description must be 1-1024 characters (is ${description.length})`);
+  if (fm.compatibility !== undefined && (typeof fm.compatibility !== 'string' || !fm.compatibility || fm.compatibility.length > 500)) {
+    found.push(`${name}/SKILL.md: compatibility must be 1-500 characters`);
+  }
+  if (fm.metadata !== undefined && typeof fm.metadata !== 'object') found.push(`${name}/SKILL.md: metadata must be a map`);
+  if (fm.metadata && typeof fm.metadata === 'object' && 'compatibility' in fm.metadata) {
+    found.push(`${name}/SKILL.md: compatibility is a top-level field, not metadata`);
+  }
+  if (md.split('\n').length > 500) found.push(`${name}/SKILL.md: over 500 lines; move detail to references/`);
+  return found;
+}
+
 for (const name of skills) {
   const skill = read(name, 'SKILL.md');
+  problems.push(...specProblems(name, skill));
   const all = skill + read(name, 'references', 'TOOLS.md') + read(name, 'references', 'WORKFLOWS.md');
 
   // The rule must be the text of a "## Read safely" section, not the word "untrusted" anywhere (task fbab8863 SK-1).

@@ -1,8 +1,8 @@
 ---
 name: lots-invoice
 description: Create, send, track and chase invoices, estimates and credit notes in LotsInvoice through its MCP server. Use when the user wants to bill a client, send a quote, record a payment, see who owes money, send reminders, set up a monthly retainer, change how their invoices look (columns, codes, taxes, templates), or get invoicing reports.
+compatibility: Any compatible remote MCP client, including ChatGPT, Claude and coding agents
 metadata:
-  compatibility: Any compatible remote MCP client, including ChatGPT, Claude and coding agents
   author: lotstech
   version: "1.0"
   platform: lotsinvoice.com
