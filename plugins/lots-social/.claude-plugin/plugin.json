@@ -1,0 +1,23 @@
+{
+  "name": "lots-social",
+  "displayName": "LotsSocial",
+  "version": "1.0.0",
+  "description": "Schedule, publish and track social posts on 11 networks from any AI agent, with a full dashboard.",
+  "author": {
+    "name": "LotsTech",
+    "url": "https://www.lotstech.com"
+  },
+  "homepage": "https://lots.social",
+  "repository": "https://github.com/lotstech/plugins",
+  "license": "MIT",
+  "keywords": [
+    "social media",
+    "scheduling",
+    "analytics"
+  ],
+  "icon": "./icon.png",
+  "documentationUrl": "https://lots.social/help",
+  "supportUrl": "https://lots.social/help",
+  "privacyPolicyUrl": "https://lots.social/privacy-policy",
+  "termsOfServiceUrl": "https://lots.social/terms-of-service"
+}

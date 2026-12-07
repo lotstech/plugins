@@ -1,0 +1,23 @@
+{
+  "name": "lots-directory",
+  "displayName": "LotsDirectory",
+  "version": "1.0.0",
+  "description": "Launch once, get found everywhere: a product page built for search and AI, run from your AI agent.",
+  "author": {
+    "name": "LotsTech",
+    "url": "https://www.lotstech.com"
+  },
+  "homepage": "https://lots.directory",
+  "repository": "https://github.com/lotstech/plugins",
+  "license": "MIT",
+  "keywords": [
+    "product launch",
+    "directory",
+    "listings"
+  ],
+  "icon": "./icon.png",
+  "documentationUrl": "https://lots.directory/help",
+  "supportUrl": "https://lots.directory/help",
+  "privacyPolicyUrl": "https://www.lotstech.com/privacy-policy",
+  "termsOfServiceUrl": "https://www.lotstech.com/terms-of-service"
+}

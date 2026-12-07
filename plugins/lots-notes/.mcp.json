@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "lotsnotes": {
+      "type": "http",
+      "url": "https://api.lotsnotes.com/mcp"
+    }
+  }
+}

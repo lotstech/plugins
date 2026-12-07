@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "lotsstore": {
+      "type": "http",
+      "url": "https://api.lotsstore.app/mcp"
+    }
+  }
+}

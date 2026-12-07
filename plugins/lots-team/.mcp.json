@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "lotsteam": {
+      "type": "http",
+      "url": "https://api.lots.team/mcp"
+    }
+  }
+}

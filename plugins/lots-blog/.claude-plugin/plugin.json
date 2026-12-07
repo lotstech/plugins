@@ -1,0 +1,23 @@
+{
+  "name": "lots-blog",
+  "displayName": "LotsBlog",
+  "version": "1.0.0",
+  "description": "Publish and run a blog on your own domain from any AI agent, with hosting and technical SEO.",
+  "author": {
+    "name": "LotsTech",
+    "url": "https://www.lotstech.com"
+  },
+  "homepage": "https://lots.blog",
+  "repository": "https://github.com/lotstech/plugins",
+  "license": "MIT",
+  "keywords": [
+    "blog",
+    "seo",
+    "publishing"
+  ],
+  "icon": "./icon.png",
+  "documentationUrl": "https://lots.blog/help",
+  "supportUrl": "https://lots.blog/help",
+  "privacyPolicyUrl": "https://www.lotstech.com/privacy-policy",
+  "termsOfServiceUrl": "https://www.lotstech.com/terms-of-service"
+}

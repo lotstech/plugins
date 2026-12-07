@@ -1,0 +1,23 @@
+{
+  "name": "lots-crm",
+  "displayName": "LotsCRM",
+  "version": "1.0.0",
+  "description": "The CRM that stays up to date: contacts, companies, deals, pipelines and follow-ups.",
+  "author": {
+    "name": "LotsTech",
+    "url": "https://www.lotstech.com"
+  },
+  "homepage": "https://lotscrm.com",
+  "repository": "https://github.com/lotstech/plugins",
+  "license": "MIT",
+  "keywords": [
+    "crm",
+    "sales",
+    "pipeline"
+  ],
+  "icon": "./icon.png",
+  "documentationUrl": "https://lotscrm.com/help",
+  "supportUrl": "https://lotscrm.com/help",
+  "privacyPolicyUrl": "https://www.lotstech.com/privacy-policy",
+  "termsOfServiceUrl": "https://www.lotstech.com/terms-of-service"
+}

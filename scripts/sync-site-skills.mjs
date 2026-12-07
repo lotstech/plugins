@@ -13,7 +13,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
 export const SITE_SKILLS = [
   {
-    folder: 'lots-directory',
+    folder: 'plugins/lots-directory/skills/lots-directory',
     source: 'https://lots.directory/skill.md',
     frontmatter: [
       'name: lots-directory',
@@ -30,7 +30,7 @@ export const SITE_SKILLS = [
     ],
   },
   {
-    folder: 'lots-agent',
+    folder: 'plugins/lots-agent/skills/lots-agent',
     source: 'https://lotsagent.com/skill.md',
     frontmatter: [
       'name: lots-agent',

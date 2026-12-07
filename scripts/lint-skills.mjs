@@ -12,9 +12,12 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = process.env.SKILLS_ROOT || join(dirname(fileURLToPath(import.meta.url)), '..');
-const skills = readdirSync(root, { withFileTypes: true })
-  .filter((d) => d.isDirectory() && existsSync(join(root, d.name, 'SKILL.md')))
-  .map((d) => d.name);
+// Skills live in plugins/<plugin>/skills/<skill>/ (task 5439124f); a folder at the root with SKILL.md also counts (the tests use one).
+const dirsIn = (dir) => (existsSync(join(root, dir)) ? readdirSync(join(root, dir), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => (dir ? `${dir}/${d.name}` : d.name)) : []);
+const skills = [
+  ...dirsIn(''),
+  ...dirsIn('plugins').flatMap((plugin) => dirsIn(`${plugin}/skills`)),
+].filter((dir) => existsSync(join(root, dir, 'SKILL.md')));
 const read = (...p) => (existsSync(join(root, ...p)) ? readFileSync(join(root, ...p), 'utf8') : '');
 const problems = [];
 
@@ -68,7 +71,7 @@ function specProblems(name, md) {
   const fm = frontmatter(md);
   if (!fm) return [`${name}/SKILL.md: no YAML frontmatter`];
   for (const field of Object.keys(fm)) if (!SPEC_FIELDS.has(field)) found.push(`${name}/SKILL.md: "${field}" is not a spec field (put it under metadata)`);
-  if (fm.name !== name) found.push(`${name}/SKILL.md: name "${fm.name}" must equal the folder name`);
+  if (fm.name !== name.split('/').pop()) found.push(`${name}/SKILL.md: name "${fm.name}" must equal the folder name`);
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(fm.name || '') || (fm.name || '').length > 64) found.push(`${name}/SKILL.md: name must be 1-64 lowercase letters, digits and single hyphens`);
   const description = typeof fm.description === 'string' ? fm.description : '';
   if (!description || description.length > 1024) found.push(`${name}/SKILL.md: description must be 1-1024 characters (is ${description.length})`);

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "lotscrm": {
+      "type": "http",
+      "url": "https://api.lotscrm.com/mcp"
+    }
+  }
+}

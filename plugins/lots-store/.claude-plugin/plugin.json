@@ -1,0 +1,23 @@
+{
+  "name": "lots-store",
+  "displayName": "LotsStore",
+  "version": "1.0.0",
+  "description": "Your online store: products, stock, orders, customers and payments into your own account.",
+  "author": {
+    "name": "LotsTech",
+    "url": "https://www.lotstech.com"
+  },
+  "homepage": "https://lotsstore.app",
+  "repository": "https://github.com/lotstech/plugins",
+  "license": "MIT",
+  "keywords": [
+    "ecommerce",
+    "online store",
+    "orders"
+  ],
+  "icon": "./icon.png",
+  "documentationUrl": "https://lotsstore.app/help",
+  "supportUrl": "https://lotsstore.app/help",
+  "privacyPolicyUrl": "https://www.lotstech.com/privacy-policy",
+  "termsOfServiceUrl": "https://www.lotstech.com/terms-of-service"
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "lots-business",
+  "version": "1.0.0",
+  "description": "Get your business online and found: website, Google Business Profile, business email and listings",
+  "author": {
+    "name": "LotsTech",
+    "url": "https://www.lotstech.com"
+  },
+  "homepage": "https://lots.business",
+  "repository": "https://github.com/lotstech/plugins",
+  "license": "MIT",
+  "keywords": [
+    "website",
+    "google business profile",
+    "local business"
+  ]
+}
