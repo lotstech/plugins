@@ -22,6 +22,8 @@ npx skills add sivaguruayyadurai/skills --skill lots-business-premium-website
 npx skills add sivaguruayyadurai/skills --skill lots-mail
 npx skills add sivaguruayyadurai/skills --skill lots-invoice
 npx skills add sivaguruayyadurai/skills --skill lots-store
+npx skills add sivaguruayyadurai/skills --skill lots-directory
+npx skills add sivaguruayyadurai/skills --skill lots-agent
 
 # Install all of them
 npx skills add sivaguruayyadurai/skills --skill '*'
@@ -44,8 +46,10 @@ Add `-a claude-code` (or another agent name) to target one agent, and `-g` to in
 | [lots-mail](./lots-mail/) | [LotsMail](https://lotsmail.to) | `https://api.lotsmail.to/mcp` | Business email on your own domain: mailboxes, team access, search, drafts and sending with your approval |
 | [lots-invoice](./lots-invoice/) | [LotsInvoice](https://lotsinvoice.com) | `https://api.lotsinvoice.com/mcp` | Invoices, estimates, credit notes, customers, recorded payments and reminders |
 | [lots-store](./lots-store/) | [LotsStore](https://lotsstore.app) | `https://api.lotsstore.app/mcp` | Online stores: products, stock, orders, refunds, discounts and payment connections |
+| [lots-directory](./lots-directory/) | [LotsDirectory](https://lots.directory) | `https://api.lots.directory/mcp` | List and launch a product: a public product page with images and a badge, weekly launches, directory submissions and answers to visitors' questions |
+| [lots-agent](./lots-agent/) | [LotsAgent](https://lotsagent.com) | `https://api.lotsagent.com/mcp` | Build and run AI agents: agents, knowledge, skills, workspaces and team, or one agent the person built |
 
-LotsDirectory publishes its skill on its own site: [lots.directory/skill.md](https://lots.directory/skill.md) (MCP endpoint `https://api.lots.directory/mcp`).
+The lots-directory and lots-agent skills are copies of the skills those products publish on their own sites ([lots.directory/skill.md](https://lots.directory/skill.md), [lotsagent.com/skill.md](https://lotsagent.com/skill.md)); `node scripts/sync-site-skills.mjs` keeps them the same.
 
 Every server is also listed in the [official MCP Registry](https://registry.modelcontextprotocol.io) under its product domain (for example `blog.lots/lotsblog` and `com.lotscrm/lotscrm`).
 
