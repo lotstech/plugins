@@ -9,7 +9,7 @@ This plugin connects your AI agent to the LotsDirectory MCP server and adds its 
 In Claude Code:
 
 ```
-/plugin install lots-directory --marketplace lotstech/plugins
+/plugin install lotsdirectory --marketplace lotstech/plugins
 ```
 
 The skill alone, for any agent: `npx skills add lotstech/plugins --skill lots-directory`.

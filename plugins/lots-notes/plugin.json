@@ -1,6 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "lots-notes",
+  "name": "lotsnotes",
   "version": "1.0.0",
   "description": "Business context every AI agent reads: positioning, customers, decisions and rules in shared notes.",
   "author": {

@@ -37,7 +37,7 @@ Each product is also a plugin that adds its MCP server and its skills in one ste
 
 ```
 /plugin marketplace add lotstech/plugins
-/plugin install lots-social@lotstech
+/plugin install lotssocial@lotstech
 ```
 
 Every plugin folder in [plugins/](./plugins/) also carries the [Agent Plugins](https://agent-plugins.org) files (`plugin.json`, `mcp.json`) that other agents read.

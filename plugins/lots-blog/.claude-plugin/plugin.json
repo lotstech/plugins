@@ -1,5 +1,5 @@
 {
-  "name": "lots-blog",
+  "name": "lotsblog",
   "displayName": "LotsBlog",
   "version": "1.0.0",
   "description": "Publish and run a blog on your own domain from any AI agent, with hosting and technical SEO.",
@@ -15,7 +15,7 @@
     "seo",
     "publishing"
   ],
-  "icon": "./icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://lots.blog/help",
   "supportUrl": "https://lots.blog/help",
   "privacyPolicyUrl": "https://www.lotstech.com/privacy-policy",

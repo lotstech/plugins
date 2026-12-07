@@ -1,6 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "lots-store",
+  "name": "lotsstore",
   "version": "1.0.0",
   "description": "Your online store: products, stock, orders, customers and payments into your own account.",
   "author": {

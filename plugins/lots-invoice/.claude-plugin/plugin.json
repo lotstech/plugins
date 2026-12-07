@@ -1,5 +1,5 @@
 {
-  "name": "lots-invoice",
+  "name": "lotsinvoice",
   "displayName": "LotsInvoice",
   "version": "1.0.0",
   "description": "Professional invoicing: exact invoices and estimates, a client portal and reminders, from any agent.",
@@ -15,7 +15,7 @@
     "estimates",
     "payments"
   ],
-  "icon": "./icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://lotsinvoice.com/help",
   "supportUrl": "https://lotsinvoice.com/help",
   "privacyPolicyUrl": "https://www.lotstech.com/privacy-policy",

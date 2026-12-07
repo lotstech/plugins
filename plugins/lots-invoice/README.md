@@ -9,7 +9,7 @@ This plugin connects your AI agent to the LotsInvoice MCP server and adds its sk
 In Claude Code:
 
 ```
-/plugin install lots-invoice --marketplace lotstech/plugins
+/plugin install lotsinvoice --marketplace lotstech/plugins
 ```
 
 The skill alone, for any agent: `npx skills add lotstech/plugins --skill lots-invoice`.

@@ -1,6 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "lots-team",
+  "name": "lotsteam",
   "version": "1.0.0",
   "description": "Turn user requests and support messages into tasks and tell users what shipped, from any AI agent.",
   "author": {

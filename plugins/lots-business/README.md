@@ -9,7 +9,7 @@ This plugin connects your AI agent to the LotsBusiness MCP server and adds its s
 In Claude Code:
 
 ```
-/plugin install lots-business --marketplace lotstech/plugins
+/plugin install lotsbusiness --marketplace lotstech/plugins
 ```
 
 The skills alone, for any agent: `npx skills add lotstech/plugins --skill lots-business` and `npx skills add lotstech/plugins --skill lots-business-premium-website`.

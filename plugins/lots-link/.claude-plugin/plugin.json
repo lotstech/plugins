@@ -1,5 +1,5 @@
 {
-  "name": "lots-link",
+  "name": "lotslink",
   "displayName": "LotsLink",
   "version": "1.0.0",
   "description": "Free, unlimited short links, QR codes and click analytics your AI agent can create and track.",
@@ -15,7 +15,7 @@
     "qr codes",
     "analytics"
   ],
-  "icon": "./icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://lots.link/help",
   "supportUrl": "https://lots.link/help",
   "privacyPolicyUrl": "https://www.lotstech.com/privacy-policy",

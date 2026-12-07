@@ -1,5 +1,5 @@
 {
-  "name": "lots-crm",
+  "name": "lotscrm",
   "displayName": "LotsCRM",
   "version": "1.0.0",
   "description": "The CRM that stays up to date: contacts, companies, deals, pipelines and follow-ups.",
@@ -15,7 +15,7 @@
     "sales",
     "pipeline"
   ],
-  "icon": "./icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://lotscrm.com/help",
   "supportUrl": "https://lotscrm.com/help",
   "privacyPolicyUrl": "https://www.lotstech.com/privacy-policy",

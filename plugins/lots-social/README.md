@@ -9,7 +9,7 @@ This plugin connects your AI agent to the LotsSocial MCP server and adds its ski
 In Claude Code:
 
 ```
-/plugin install lots-social --marketplace lotstech/plugins
+/plugin install lotssocial --marketplace lotstech/plugins
 ```
 
 The skill alone, for any agent: `npx skills add lotstech/plugins --skill lots-social`.

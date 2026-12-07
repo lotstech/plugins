@@ -1,6 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "lots-crm",
+  "name": "lotscrm",
   "version": "1.0.0",
   "description": "The CRM that stays up to date: contacts, companies, deals, pipelines and follow-ups.",
   "author": {

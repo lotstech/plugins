@@ -1,6 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "lots-invoice",
+  "name": "lotsinvoice",
   "version": "1.0.0",
   "description": "Professional invoicing: exact invoices and estimates, a client portal and reminders, from any agent.",
   "author": {

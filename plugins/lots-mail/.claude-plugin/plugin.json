@@ -1,5 +1,5 @@
 {
-  "name": "lots-mail",
+  "name": "lotsmail",
   "displayName": "LotsMail",
   "version": "1.0.0",
   "description": "Business email on your own domain that your AI agent can read, search and draft in.",
@@ -15,7 +15,7 @@
     "inbox",
     "business email"
   ],
-  "icon": "./icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://lotsmail.to/help",
   "supportUrl": "https://lotsmail.to/help",
   "privacyPolicyUrl": "https://www.lotstech.com/privacy-policy",

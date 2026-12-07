@@ -1,6 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "lots-directory",
+  "name": "lotsdirectory",
   "version": "1.0.0",
   "description": "Launch once, get found everywhere: a product page built for search and AI, run from your AI agent.",
   "author": {

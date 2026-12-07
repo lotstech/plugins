@@ -1,6 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "lots-agent",
+  "name": "lotsagent",
   "version": "1.0.0",
   "description": "Put a real AI agent to work today, built from your knowledge, your skills and your tools.",
   "author": {

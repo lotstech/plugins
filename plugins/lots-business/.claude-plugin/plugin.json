@@ -1,5 +1,5 @@
 {
-  "name": "lots-business",
+  "name": "lotsbusiness",
   "displayName": "LotsBusiness",
   "version": "1.0.0",
   "description": "Get your business online and found: website, Google Business Profile, business email and listings",
@@ -15,7 +15,7 @@
     "google business profile",
     "local business"
   ],
-  "icon": "./icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://lots.business/help",
   "supportUrl": "https://lots.business/help",
   "privacyPolicyUrl": "https://www.lotstech.com/privacy-policy",

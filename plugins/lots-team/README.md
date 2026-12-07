@@ -9,7 +9,7 @@ This plugin connects your AI agent to the LotsTeam MCP server and adds its skill
 In Claude Code:
 
 ```
-/plugin install lots-team --marketplace lotstech/plugins
+/plugin install lotsteam --marketplace lotstech/plugins
 ```
 
 The skill alone, for any agent: `npx skills add lotstech/plugins --skill lots-team`.

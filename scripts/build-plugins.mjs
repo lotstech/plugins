@@ -93,7 +93,7 @@ This plugin connects your AI agent to the ${p.title} MCP server and adds ${skill
 In Claude Code:
 
 \`\`\`
-/plugin install ${p.plugin} --marketplace lotstech/plugins
+/plugin install ${p.server} --marketplace lotstech/plugins
 \`\`\`
 
 The ${skills.length === 1 ? 'skill' : 'skills'} alone, for any agent: \`${skills.map((s) => `npx skills add lotstech/plugins --skill ${s.name}`).join('` and `')}\`.
@@ -138,11 +138,18 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 `;
 
+/**
+ * The plugin's name is the product's own name (lotsteam, lotssocial), the same as its MCP server and registry entry.
+ * The Claude directory refuses lots-team and the like as "very close" to an unrelated connector (portal validation,
+ * 7 Dec 2026). The folder stays plugins/lots-<x>: the MCP Registry entries link there.
+ */
+const nameOf = (p) => p.server;
+
 function files(p) {
   const skills = skillsOf(p.plugin);
   return {
     '.claude-plugin/plugin.json': json({
-      name: p.plugin,
+      name: nameOf(p),
       displayName: p.title,
       version: VERSION,
       description: p.description,
@@ -151,7 +158,7 @@ function files(p) {
       repository: REPO,
       license: LICENSE_ID,
       keywords: p.keywords,
-      icon: './icon.png',
+      icon: './.claude-plugin/icon.png',
       documentationUrl: `${p.site}/help`,
       supportUrl: `${p.site}/help`,
       privacyPolicyUrl: p.privacy,
@@ -160,7 +167,7 @@ function files(p) {
     '.mcp.json': json({ mcpServers: { [p.server]: { type: 'http', url: p.mcp } } }),
     'plugin.json': json({
       $schema: 'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json',
-      name: p.plugin,
+      name: nameOf(p),
       version: VERSION,
       description: p.description,
       author: AUTHOR,
@@ -182,7 +189,7 @@ const marketplace = json({
   name: 'lotstech',
   description: 'LotsTech plugins: each connects your AI agent to one LotsTech product and teaches it that product.',
   owner: AUTHOR,
-  plugins: PRODUCTS.map((p) => ({ name: p.plugin, source: `./plugins/${p.plugin}`, description: p.description })),
+  plugins: PRODUCTS.map((p) => ({ name: nameOf(p), source: `./plugins/${p.plugin}`, description: p.description })),
 });
 
 const check = process.argv.includes('--check');
@@ -198,9 +205,9 @@ function put(path, text) {
 
 for (const p of PRODUCTS) {
   for (const [path, text] of Object.entries(files(p))) put(join('plugins', p.plugin, path), text);
-  const icon = join(root, 'plugins', p.plugin, 'icon.png');
+  const icon = join(root, 'plugins', p.plugin, '.claude-plugin', 'icon.png');
   if (!existsSync(icon)) {
-    if (check) stale.push(`plugins/${p.plugin}/icon.png`);
+    if (check) stale.push(`plugins/${p.plugin}/.claude-plugin/icon.png`);
     else {
       const res = await fetch(`${p.site}/apple-touch-icon.png`);
       if (!res.ok || !(res.headers.get('content-type') || '').includes('image/png')) throw new Error(`${p.site}/apple-touch-icon.png: ${res.status}`);

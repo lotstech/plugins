@@ -1,5 +1,5 @@
 {
-  "name": "lots-team",
+  "name": "lotsteam",
   "displayName": "LotsTeam",
   "version": "1.0.0",
   "description": "Turn user requests and support messages into tasks and tell users what shipped, from any AI agent.",
@@ -15,7 +15,7 @@
     "support",
     "changelog"
   ],
-  "icon": "./icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://lots.team/help",
   "supportUrl": "https://lots.team/help",
   "privacyPolicyUrl": "https://www.lotstech.com/privacy-policy",

@@ -1,6 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "lots-mail",
+  "name": "lotsmail",
   "version": "1.0.0",
   "description": "Business email on your own domain that your AI agent can read, search and draft in.",
   "author": {
