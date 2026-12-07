@@ -4,50 +4,61 @@ Official agent skills for the [LotsTech](https://www.lotstech.com) products. Con
 
 ## Install
 
-Every skill lives in this repository (`sivaguruayyadurai/skills`). Install with the [skills CLI](https://github.com/vercel-labs/skills):
+Every skill lives in this repository (`lotstech/skills`), inside its product's plugin folder. Install with the [skills CLI](https://github.com/vercel-labs/skills):
 
 ```bash
 # See every skill in this repository
-npx skills add sivaguruayyadurai/skills --list
+npx skills add lotstech/skills --list
 
 # Install one skill (repeat --skill for more)
-npx skills add sivaguruayyadurai/skills --skill lots-social
-npx skills add sivaguruayyadurai/skills --skill lots-blog
-npx skills add sivaguruayyadurai/skills --skill lots-team
-npx skills add sivaguruayyadurai/skills --skill lots-crm
-npx skills add sivaguruayyadurai/skills --skill lots-notes
-npx skills add sivaguruayyadurai/skills --skill lots-link
-npx skills add sivaguruayyadurai/skills --skill lots-business
-npx skills add sivaguruayyadurai/skills --skill lots-business-premium-website
-npx skills add sivaguruayyadurai/skills --skill lots-mail
-npx skills add sivaguruayyadurai/skills --skill lots-invoice
-npx skills add sivaguruayyadurai/skills --skill lots-store
-npx skills add sivaguruayyadurai/skills --skill lots-directory
-npx skills add sivaguruayyadurai/skills --skill lots-agent
+npx skills add lotstech/skills --skill lots-social
+npx skills add lotstech/skills --skill lots-blog
+npx skills add lotstech/skills --skill lots-team
+npx skills add lotstech/skills --skill lots-crm
+npx skills add lotstech/skills --skill lots-notes
+npx skills add lotstech/skills --skill lots-link
+npx skills add lotstech/skills --skill lots-business
+npx skills add lotstech/skills --skill lots-business-premium-website
+npx skills add lotstech/skills --skill lots-mail
+npx skills add lotstech/skills --skill lots-invoice
+npx skills add lotstech/skills --skill lots-store
+npx skills add lotstech/skills --skill lots-directory
+npx skills add lotstech/skills --skill lots-agent
 
 # Install all of them
-npx skills add sivaguruayyadurai/skills --skill '*'
+npx skills add lotstech/skills --skill '*'
 ```
 
 Add `-a claude-code` (or another agent name) to target one agent, and `-g` to install for your user instead of the current project.
+
+## Plugins
+
+Each product is also a plugin that adds its MCP server and its skills in one step. In Claude Code:
+
+```
+/plugin marketplace add lotstech/skills
+/plugin install lots-social@lotstech
+```
+
+Every plugin folder in [plugins/](./plugins/) also carries the [Agent Plugins](https://agent-plugins.org) files (`plugin.json`, `mcp.json`) that other agents read.
 
 ## Available Skills
 
 | Skill | Product | MCP endpoint | What your agent can do |
 |-------|---------|--------------|------------------------|
-| [lots-social](./lots-social/) | [LotsSocial](https://lots.social) | `https://api.lots.social/mcp` | Connect accounts, schedule and publish posts on 12 networks, manage media, check analytics |
-| [lots-blog](./lots-blog/) | [LotsBlog](https://lots.blog) | `https://api.lots.blog/mcp` | Create, schedule and publish articles on your own domain, upload images, manage topics, read analytics |
-| [lots-team](./lots-team/) | [LotsTeam](https://lots.team) | `https://api.lots.team/mcp` | User requests, tasks, support messages and changelog updates in one workspace |
-| [lots-crm](./lots-crm/) | [LotsCRM](https://lotscrm.com) | `https://api.lotscrm.com/mcp` | Contacts, companies, deals, pipelines, activity history and follow-ups |
-| [lots-notes](./lots-notes/) | [LotsNotes](https://lotsnotes.com) | `https://api.lotsnotes.com/mcp` | Shared business context: workspaces, folders, AGENTS.md and notes every agent reads |
-| [lots-link](./lots-link/) | [LotsLink](https://lots.link) | `https://api.lots.link/mcp` | Free, unlimited short links, QR codes, campaign projects, your own domains and click analytics |
-| [lots-business](./lots-business/) | [LotsBusiness](https://lots.business) | `https://api.lots.business/mcp` | A business's website, Google Business Profile, local directory listings, business email and website messages, for owners and agencies |
-| [lots-business-premium-website](./lots-business-premium-website/) | [LotsBusiness](https://lots.business) | `https://api.lots.business/mcp` | A premium, unique website for one business: discovery, brief, art direction, motion, build in editable custom sections, screenshots and critique, quality gate; exact site moves |
-| [lots-mail](./lots-mail/) | [LotsMail](https://lotsmail.to) | `https://api.lotsmail.to/mcp` | Business email on your own domain: mailboxes, team access, search, drafts and sending with your approval |
-| [lots-invoice](./lots-invoice/) | [LotsInvoice](https://lotsinvoice.com) | `https://api.lotsinvoice.com/mcp` | Invoices, estimates, credit notes, customers, recorded payments and reminders |
-| [lots-store](./lots-store/) | [LotsStore](https://lotsstore.app) | `https://api.lotsstore.app/mcp` | Online stores: products, stock, orders, refunds, discounts and payment connections |
-| [lots-directory](./lots-directory/) | [LotsDirectory](https://lots.directory) | `https://api.lots.directory/mcp` | List and launch a product: a public product page with images and a badge, weekly launches, directory submissions and answers to visitors' questions |
-| [lots-agent](./lots-agent/) | [LotsAgent](https://lotsagent.com) | `https://api.lotsagent.com/mcp` | Build and run AI agents: agents, knowledge, skills, workspaces and team, or one agent the person built |
+| [lots-social](./plugins/lots-social/) | [LotsSocial](https://lots.social) | `https://api.lots.social/mcp` | Connect accounts, schedule and publish posts on 11 networks, manage media, check analytics |
+| [lots-blog](./plugins/lots-blog/) | [LotsBlog](https://lots.blog) | `https://api.lots.blog/mcp` | Create, schedule and publish articles on your own domain, upload images, manage topics, read analytics |
+| [lots-team](./plugins/lots-team/) | [LotsTeam](https://lots.team) | `https://api.lots.team/mcp` | User requests, tasks, support messages and changelog updates in one workspace |
+| [lots-crm](./plugins/lots-crm/) | [LotsCRM](https://lotscrm.com) | `https://api.lotscrm.com/mcp` | Contacts, companies, deals, pipelines, activity history and follow-ups |
+| [lots-notes](./plugins/lots-notes/) | [LotsNotes](https://lotsnotes.com) | `https://api.lotsnotes.com/mcp` | Shared business context: workspaces, folders, AGENTS.md and notes every agent reads |
+| [lots-link](./plugins/lots-link/) | [LotsLink](https://lots.link) | `https://api.lots.link/mcp` | Free, unlimited short links, QR codes, campaign projects, your own domains and click analytics |
+| [lots-business](./plugins/lots-business/) | [LotsBusiness](https://lots.business) | `https://api.lots.business/mcp` | A business's website, Google Business Profile, local directory listings, business email and website messages, for owners and agencies |
+| [lots-business-premium-website](./plugins/lots-business/skills/lots-business-premium-website/) | [LotsBusiness](https://lots.business) | `https://api.lots.business/mcp` | A premium, unique website for one business: discovery, brief, art direction, motion, build in editable custom sections, screenshots and critique, quality gate; exact site moves |
+| [lots-mail](./plugins/lots-mail/) | [LotsMail](https://lotsmail.to) | `https://api.lotsmail.to/mcp` | Business email on your own domain: mailboxes, team access, search, drafts and sending with your approval |
+| [lots-invoice](./plugins/lots-invoice/) | [LotsInvoice](https://lotsinvoice.com) | `https://api.lotsinvoice.com/mcp` | Invoices, estimates, credit notes, customers, recorded payments and reminders |
+| [lots-store](./plugins/lots-store/) | [LotsStore](https://lotsstore.app) | `https://api.lotsstore.app/mcp` | Online stores: products, stock, orders, refunds, discounts and payment connections |
+| [lots-directory](./plugins/lots-directory/) | [LotsDirectory](https://lots.directory) | `https://api.lots.directory/mcp` | List and launch a product: a public product page with images and a badge, weekly launches, directory submissions and answers to visitors' questions |
+| [lots-agent](./plugins/lots-agent/) | [LotsAgent](https://lotsagent.com) | `https://api.lotsagent.com/mcp` | Build and run AI agents: agents, knowledge, skills, workspaces and team, or one agent the person built |
 
 The lots-directory and lots-agent skills are copies of the skills those products publish on their own sites ([lots.directory/skill.md](https://lots.directory/skill.md), [lotsagent.com/skill.md](https://lotsagent.com/skill.md)); `node scripts/sync-site-skills.mjs` keeps them the same.
 

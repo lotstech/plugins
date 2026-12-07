@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "lotslink": {
+      "type": "http",
+      "url": "https://api.lots.link/mcp"
+    }
+  }
+}

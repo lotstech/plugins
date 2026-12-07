@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "lotsdirectory": {
+      "type": "http",
+      "url": "https://api.lots.directory/mcp"
+    }
+  }
+}

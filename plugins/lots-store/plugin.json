@@ -1,0 +1,18 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "lots-store",
+  "version": "1.0.0",
+  "description": "Your online store: products, stock, orders, customers and payments into your own account.",
+  "author": {
+    "name": "LotsTech",
+    "url": "https://www.lotstech.com"
+  },
+  "homepage": "https://lotsstore.app",
+  "repository": "https://github.com/lotstech/skills",
+  "license": "MIT",
+  "keywords": [
+    "ecommerce",
+    "online store",
+    "orders"
+  ]
+}

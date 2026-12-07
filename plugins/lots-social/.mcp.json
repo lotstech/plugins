@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "lotssocial": {
+      "type": "http",
+      "url": "https://api.lots.social/mcp"
+    }
+  }
+}

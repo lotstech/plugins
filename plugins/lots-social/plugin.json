@@ -1,0 +1,18 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "lots-social",
+  "version": "1.0.0",
+  "description": "Schedule, publish and track social posts on 11 networks from any AI agent, with a full dashboard.",
+  "author": {
+    "name": "LotsTech",
+    "url": "https://www.lotstech.com"
+  },
+  "homepage": "https://lots.social",
+  "repository": "https://github.com/lotstech/skills",
+  "license": "MIT",
+  "keywords": [
+    "social media",
+    "scheduling",
+    "analytics"
+  ]
+}

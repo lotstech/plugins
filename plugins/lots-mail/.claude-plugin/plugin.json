@@ -1,0 +1,23 @@
+{
+  "name": "lots-mail",
+  "displayName": "LotsMail",
+  "version": "1.0.0",
+  "description": "Business email on your own domain that your AI agent can read, search and draft in.",
+  "author": {
+    "name": "LotsTech",
+    "url": "https://www.lotstech.com"
+  },
+  "homepage": "https://lotsmail.to",
+  "repository": "https://github.com/lotstech/skills",
+  "license": "MIT",
+  "keywords": [
+    "email",
+    "inbox",
+    "business email"
+  ],
+  "icon": "./icon.png",
+  "documentationUrl": "https://lotsmail.to/help",
+  "supportUrl": "https://lotsmail.to/help",
+  "privacyPolicyUrl": "https://www.lotstech.com/privacy-policy",
+  "termsOfServiceUrl": "https://www.lotstech.com/terms-of-service"
+}

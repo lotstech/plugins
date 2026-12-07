@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "lotsbusiness": {
+      "type": "http",
+      "url": "https://api.lots.business/mcp"
+    }
+  }
+}

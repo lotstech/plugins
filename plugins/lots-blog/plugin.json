@@ -1,0 +1,18 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "lots-blog",
+  "version": "1.0.0",
+  "description": "Publish and run a blog on your own domain from any AI agent, with hosting and technical SEO.",
+  "author": {
+    "name": "LotsTech",
+    "url": "https://www.lotstech.com"
+  },
+  "homepage": "https://lots.blog",
+  "repository": "https://github.com/lotstech/skills",
+  "license": "MIT",
+  "keywords": [
+    "blog",
+    "seo",
+    "publishing"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "lotsagent": {
+      "type": "http",
+      "url": "https://api.lotsagent.com/mcp"
+    }
+  }
+}

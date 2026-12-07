@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "lotsblog": {
+      "type": "http",
+      "url": "https://api.lots.blog/mcp"
+    }
+  }
+}

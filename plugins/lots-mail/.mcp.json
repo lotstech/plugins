@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "lotsmail": {
+      "type": "http",
+      "url": "https://api.lotsmail.to/mcp"
+    }
+  }
+}

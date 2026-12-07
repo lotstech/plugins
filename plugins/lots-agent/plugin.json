@@ -1,0 +1,18 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "lots-agent",
+  "version": "1.0.0",
+  "description": "Put a real AI agent to work today, built from your knowledge, your skills and your tools.",
+  "author": {
+    "name": "LotsTech",
+    "url": "https://www.lotstech.com"
+  },
+  "homepage": "https://lotsagent.com",
+  "repository": "https://github.com/lotstech/skills",
+  "license": "MIT",
+  "keywords": [
+    "ai agents",
+    "automation",
+    "knowledge"
+  ]
+}

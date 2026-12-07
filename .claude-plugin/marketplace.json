@@ -1,0 +1,70 @@
+{
+  "name": "lotstech",
+  "description": "LotsTech plugins: each connects your AI agent to one LotsTech product and teaches it that product.",
+  "owner": {
+    "name": "LotsTech",
+    "url": "https://www.lotstech.com"
+  },
+  "plugins": [
+    {
+      "name": "lots-social",
+      "source": "./plugins/lots-social",
+      "description": "Schedule, publish and track social posts on 11 networks from any AI agent, with a full dashboard."
+    },
+    {
+      "name": "lots-blog",
+      "source": "./plugins/lots-blog",
+      "description": "Publish and run a blog on your own domain from any AI agent, with hosting and technical SEO."
+    },
+    {
+      "name": "lots-team",
+      "source": "./plugins/lots-team",
+      "description": "Turn user requests and support messages into tasks and tell users what shipped, from any AI agent."
+    },
+    {
+      "name": "lots-crm",
+      "source": "./plugins/lots-crm",
+      "description": "The CRM that stays up to date: contacts, companies, deals, pipelines and follow-ups."
+    },
+    {
+      "name": "lots-notes",
+      "source": "./plugins/lots-notes",
+      "description": "Business context every AI agent reads: positioning, customers, decisions and rules in shared notes."
+    },
+    {
+      "name": "lots-link",
+      "source": "./plugins/lots-link",
+      "description": "Free, unlimited short links, QR codes and click analytics your AI agent can create and track."
+    },
+    {
+      "name": "lots-business",
+      "source": "./plugins/lots-business",
+      "description": "Get your business online and found: website, Google Business Profile, business email and listings"
+    },
+    {
+      "name": "lots-mail",
+      "source": "./plugins/lots-mail",
+      "description": "Business email on your own domain that your AI agent can read, search and draft in."
+    },
+    {
+      "name": "lots-invoice",
+      "source": "./plugins/lots-invoice",
+      "description": "Professional invoicing: exact invoices and estimates, a client portal and reminders, from any agent."
+    },
+    {
+      "name": "lots-store",
+      "source": "./plugins/lots-store",
+      "description": "Your online store: products, stock, orders, customers and payments into your own account."
+    },
+    {
+      "name": "lots-directory",
+      "source": "./plugins/lots-directory",
+      "description": "Launch once, get found everywhere: a product page built for search and AI, run from your AI agent."
+    },
+    {
+      "name": "lots-agent",
+      "source": "./plugins/lots-agent",
+      "description": "Put a real AI agent to work today, built from your knowledge, your skills and your tools."
+    }
+  ]
+}
