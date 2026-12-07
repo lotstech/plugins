@@ -9,10 +9,10 @@ This plugin connects your AI agent to the LotsStore MCP server and adds its skil
 In Claude Code:
 
 ```
-/plugin install lots-store --marketplace lotstech/skills
+/plugin install lots-store --marketplace lotstech/plugins
 ```
 
-The skill alone, for any agent: `npx skills add lotstech/skills --skill lots-store`.
+The skill alone, for any agent: `npx skills add lotstech/plugins --skill lots-store`.
 
 ## What it contains
 
@@ -27,4 +27,4 @@ Nothing runs on your computer: the plugin has no local code. Your agent sends it
 
 - [LotsStore](https://lotsstore.app)
 - [Help](https://lotsstore.app/help)
-- [All LotsTech plugins](https://github.com/lotstech/skills)
+- [All LotsTech plugins](https://github.com/lotstech/plugins)

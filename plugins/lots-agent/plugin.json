@@ -8,7 +8,7 @@
     "url": "https://www.lotstech.com"
   },
   "homepage": "https://lotsagent.com",
-  "repository": "https://github.com/lotstech/skills",
+  "repository": "https://github.com/lotstech/plugins",
   "license": "MIT",
   "keywords": [
     "ai agents",

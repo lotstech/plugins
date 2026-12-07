@@ -9,10 +9,10 @@ This plugin connects your AI agent to the LotsAgent MCP server and adds its skil
 In Claude Code:
 
 ```
-/plugin install lots-agent --marketplace lotstech/skills
+/plugin install lots-agent --marketplace lotstech/plugins
 ```
 
-The skill alone, for any agent: `npx skills add lotstech/skills --skill lots-agent`.
+The skill alone, for any agent: `npx skills add lotstech/plugins --skill lots-agent`.
 
 ## What it contains
 
@@ -27,4 +27,4 @@ Nothing runs on your computer: the plugin has no local code. Your agent sends it
 
 - [LotsAgent](https://lotsagent.com)
 - [Help](https://lotsagent.com/help)
-- [All LotsTech plugins](https://github.com/lotstech/skills)
+- [All LotsTech plugins](https://github.com/lotstech/plugins)

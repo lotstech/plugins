@@ -1,32 +1,32 @@
-# LotsTech Skills
+# LotsTech Plugins and Skills
 
 Official agent skills for the [LotsTech](https://www.lotstech.com) products. Connect ChatGPT, Claude or any MCP client to a Lots product, and its skill teaches the assistant that product's tools, rules and conventions so it works correctly without step-by-step prompting. Every product also has a full dashboard.
 
 ## Install
 
-Every skill lives in this repository (`lotstech/skills`), inside its product's plugin folder. Install with the [skills CLI](https://github.com/vercel-labs/skills):
+Every skill lives in this repository (`lotstech/plugins`), inside its product's plugin folder. Install with the [skills CLI](https://github.com/vercel-labs/skills):
 
 ```bash
 # See every skill in this repository
-npx skills add lotstech/skills --list
+npx skills add lotstech/plugins --list
 
 # Install one skill (repeat --skill for more)
-npx skills add lotstech/skills --skill lots-social
-npx skills add lotstech/skills --skill lots-blog
-npx skills add lotstech/skills --skill lots-team
-npx skills add lotstech/skills --skill lots-crm
-npx skills add lotstech/skills --skill lots-notes
-npx skills add lotstech/skills --skill lots-link
-npx skills add lotstech/skills --skill lots-business
-npx skills add lotstech/skills --skill lots-business-premium-website
-npx skills add lotstech/skills --skill lots-mail
-npx skills add lotstech/skills --skill lots-invoice
-npx skills add lotstech/skills --skill lots-store
-npx skills add lotstech/skills --skill lots-directory
-npx skills add lotstech/skills --skill lots-agent
+npx skills add lotstech/plugins --skill lots-social
+npx skills add lotstech/plugins --skill lots-blog
+npx skills add lotstech/plugins --skill lots-team
+npx skills add lotstech/plugins --skill lots-crm
+npx skills add lotstech/plugins --skill lots-notes
+npx skills add lotstech/plugins --skill lots-link
+npx skills add lotstech/plugins --skill lots-business
+npx skills add lotstech/plugins --skill lots-business-premium-website
+npx skills add lotstech/plugins --skill lots-mail
+npx skills add lotstech/plugins --skill lots-invoice
+npx skills add lotstech/plugins --skill lots-store
+npx skills add lotstech/plugins --skill lots-directory
+npx skills add lotstech/plugins --skill lots-agent
 
 # Install all of them
-npx skills add lotstech/skills --skill '*'
+npx skills add lotstech/plugins --skill '*'
 ```
 
 Add `-a claude-code` (or another agent name) to target one agent, and `-g` to install for your user instead of the current project.
@@ -36,7 +36,7 @@ Add `-a claude-code` (or another agent name) to target one agent, and `-g` to in
 Each product is also a plugin that adds its MCP server and its skills in one step. In Claude Code:
 
 ```
-/plugin marketplace add lotstech/skills
+/plugin marketplace add lotstech/plugins
 /plugin install lots-social@lotstech
 ```
 

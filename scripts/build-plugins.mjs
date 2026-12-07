@@ -19,7 +19,7 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const VERSION = '1.0.0';
 const LICENSE_ID = 'MIT';
-const REPO = 'https://github.com/lotstech/skills';
+const REPO = 'https://github.com/lotstech/plugins';
 const AUTHOR = { name: 'LotsTech', url: 'https://www.lotstech.com' };
 // LotsSocial has its own policy pages; every other product uses LotsTech's (founder, 7 Dec 2026).
 const COMPANY_PRIVACY = 'https://www.lotstech.com/privacy-policy';
@@ -93,10 +93,10 @@ This plugin connects your AI agent to the ${p.title} MCP server and adds ${skill
 In Claude Code:
 
 \`\`\`
-/plugin install ${p.plugin} --marketplace lotstech/skills
+/plugin install ${p.plugin} --marketplace lotstech/plugins
 \`\`\`
 
-The ${skills.length === 1 ? 'skill' : 'skills'} alone, for any agent: \`${skills.map((s) => `npx skills add lotstech/skills --skill ${s.name}`).join('` and `')}\`.
+The ${skills.length === 1 ? 'skill' : 'skills'} alone, for any agent: \`${skills.map((s) => `npx skills add lotstech/plugins --skill ${s.name}`).join('` and `')}\`.
 
 ## What it contains
 
