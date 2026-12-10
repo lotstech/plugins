@@ -1,5 +1,7 @@
 # LotsInvoice
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/lotsinvoice-com-7530f81a/badge.svg)](https://www.tensorblock.co/mcp/servers/lotsinvoice-com-7530f81a)
+
 Professional invoicing: exact invoices and estimates, a client portal and reminders, from any agent.
 
 This plugin connects your AI agent to the LotsInvoice MCP server and adds its skill, which teaches the agent LotsInvoice's tools, rules and conventions so it works correctly without step-by-step prompting. It is built for Claude and Claude Code, and it also carries the Agent Plugins files that other agents read.
