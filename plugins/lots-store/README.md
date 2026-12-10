@@ -1,4 +1,6 @@
 # LotsStore
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/lotsstore-app-8777ceae/badge.svg)](https://www.tensorblock.co/mcp/servers/lotsstore-app-8777ceae)
+
 
 Your online store: products, stock, orders, customers and payments into your own account.
 
