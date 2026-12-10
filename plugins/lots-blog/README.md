@@ -1,5 +1,7 @@
 # LotsBlog
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/lots-blog-0cd7687a/badge.svg)](https://www.tensorblock.co/mcp/servers/lots-blog-0cd7687a)
+
 Publish and run a blog on your own domain from any AI agent, with hosting and technical SEO.
 
 This plugin connects your AI agent to the LotsBlog MCP server and adds its skill, which teaches the agent LotsBlog's tools, rules and conventions so it works correctly without step-by-step prompting. It is built for Claude and Claude Code, and it also carries the Agent Plugins files that other agents read.
