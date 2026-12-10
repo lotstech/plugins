@@ -1,4 +1,6 @@
 # LotsBusiness
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/lots-business-a359ff70/badge.svg)](https://www.tensorblock.co/mcp/servers/lots-business-a359ff70)
+
 
 Get your business online and found: website, Google Business Profile, business email and listings
 
