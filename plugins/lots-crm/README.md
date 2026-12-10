@@ -1,4 +1,6 @@
 # LotsCRM
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/lotscrm-com-d6b345f9/badge.svg)](https://www.tensorblock.co/mcp/servers/lotscrm-com-d6b345f9)
+
 
 The CRM that stays up to date: contacts, companies, deals, pipelines and follow-ups.
 
