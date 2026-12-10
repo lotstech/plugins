@@ -1,5 +1,7 @@
 # LotsTeam
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/lots-team-6dff83e2/badge.svg)](https://www.tensorblock.co/mcp/servers/lots-team-6dff83e2)
+
 Turn user requests and support messages into tasks and tell users what shipped, from any AI agent.
 
 This plugin connects your AI agent to the LotsTeam MCP server and adds its skill, which teaches the agent LotsTeam's tools, rules and conventions so it works correctly without step-by-step prompting. It is built for Claude and Claude Code, and it also carries the Agent Plugins files that other agents read.
