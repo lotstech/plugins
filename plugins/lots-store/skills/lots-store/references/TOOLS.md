@@ -13,6 +13,7 @@ Read the live list and schemas from the connected server (also published without
 
 ## Products and catalog
 - `list_products`, `get_product`, `add_product`, `bulk_add_products` (up to 100), `update_product`, `delete_product`.
+- `create_product_image_upload`, `complete_product_image_upload`: upload a photo file (JPEG, PNG, WebP or GIF; 10 MB for a product, 5 MB for the hero). Create returns a short-lived `upload_url`; PUT the bytes with its `Content-Type` header, then complete with `file_key`. Complete checks the file, then adds it to the product (`product_id`), saves it as the storefront hero in the draft (`kind: hero`, owners and admins), or returns its `url` for `add_product` `images`.
 - `add_product_variant`, `update_product_variant`, `delete_product_variant`: variants with options, prices (minor units), SKU, barcode, weight and dimensions.
 - `list_categories`, `create_category`, `update_category`, `delete_category`: nested categories with display order.
 - `list_collections`, `create_collection`, `update_collection`, `delete_collection`.
