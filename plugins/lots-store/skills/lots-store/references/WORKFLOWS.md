@@ -5,11 +5,12 @@
 2. Ask for the store name and the country it sells from (it sets the currency for good).
 3. `create_store`, then share the address it returns. It is a draft.
 4. Add products (below), then `update_storefront_settings` for logo, colours and policies the user gives you.
-5. Show the user the address and ask before `publish_store`.
+5. Ask how the user delivers and what it costs, and whether shoppers can collect orders; set it with `update_shipping_settings` (a new store offers neither until then).
+6. Show the user the address and ask before `publish_store`. Tell the user every warning in its answer.
 
 ## Add products from a list
 1. Ask for what you do not have: price, sizes or colours, stock, photos, category.
-2. One product: `add_product` with its variants and prices in minor units. Many: `bulk_add_products` in batches of up to 100.
+2. One product: `add_product` with its variants, prices in minor units, categories, collection and tags. Many: `bulk_add_products` in batches of up to 100, each product with the same fields.
 3. Report what you added and what is still a draft. Publish only the ones the user confirms.
 
 ## Handle today's orders
