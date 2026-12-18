@@ -1,5 +1,7 @@
 # LotsMail
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/lotsmail-to-2fc68e3d/badge.svg)](https://www.tensorblock.co/mcp/servers/lotsmail-to-2fc68e3d)
+
 Business email on your own domain that your AI agent can read, search and draft in.
 
 This plugin connects your AI agent to the LotsMail MCP server and adds its skill, which teaches the agent LotsMail's tools, rules and conventions so it works correctly without step-by-step prompting. It is built for Claude and Claude Code, and it also carries the Agent Plugins files that other agents read.
