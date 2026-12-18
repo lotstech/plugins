@@ -1,5 +1,7 @@
 # LotsSocial
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/lots-social-1c3e91d3/badge.svg)](https://www.tensorblock.co/mcp/servers/lots-social-1c3e91d3)
+
 Schedule, publish and track social posts on 11 networks from any AI agent, with a full dashboard.
 
 This plugin connects your AI agent to the LotsSocial MCP server and adds its skill, which teaches the agent LotsSocial's tools, rules and conventions so it works correctly without step-by-step prompting. It is built for Claude and Claude Code, and it also carries the Agent Plugins files that other agents read.
